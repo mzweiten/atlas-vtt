@@ -7,7 +7,7 @@ export class PcSheetSettingTab extends PluginSettingTab {
   }
 
   override getSettingDefinitions(): ReturnType<PluginSettingTab['getSettingDefinitions']> {
-      return [];
+    return [];
   }
 
   display(): void {
