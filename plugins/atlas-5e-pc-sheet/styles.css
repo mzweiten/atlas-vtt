@@ -321,3 +321,7 @@
     grid-template-columns: 1fr;
   }
 }
+  .a5e-wizard-footer {
+    margin-top: 16px;
+    justify-content: space-between;
+}
