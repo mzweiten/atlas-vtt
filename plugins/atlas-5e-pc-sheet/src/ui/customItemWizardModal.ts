@@ -105,9 +105,7 @@ export class CustomItemWizardModal extends Modal {
     else if (this.step === 1) this.renderStepCustomize(body);
     else this.renderStepSave(body);
 
-    const footer = contentEl.createDiv({ cls: 'a5e-inline-controls' });
-    footer.style.marginTop = '16px';
-    footer.style.justifyContent = 'space-between';
+    const footer = contentEl.createDiv({ cls: 'a5e-inline-controls a5e-wizard-footer' });
 
     const back = footer.createEl('button', { text: '← Back', cls: 'a5e-btn-sm' });
     back.disabled = this.step === 0;
