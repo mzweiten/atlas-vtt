@@ -1,5 +1,5 @@
 import { EventRef, Plugin, WorkspaceLeaf } from 'obsidian';
-import { SHARED_EVENTS, type RollRequest } from './src/types';
+import { SHARED_EVENTS } from './src/types';
 import { ActionWheelView, VIEW_TYPE_ACTION_WHEEL } from './src/ui/actionWheelView';
 
 interface AtlasApiLike {
@@ -49,8 +49,6 @@ export default class AtlasActionWheelPlugin extends Plugin {
       if (!req || typeof req !== 'object') return;
       for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_ACTION_WHEEL)) {
         if (leaf.view instanceof ActionWheelView) {
-          // Only append externally triggered requests.
-          void req as RollRequest;
           leaf.view.render();
         }
       }
