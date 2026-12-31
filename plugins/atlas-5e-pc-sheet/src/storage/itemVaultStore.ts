@@ -198,19 +198,19 @@ export async function loadVaultItems(
       .replace(/^#\s+.*\n+/, '')
       .trim();
 
-    const name = String(fm.name ?? file.basename);
+    const name = asOptionalString(fm.name) ?? file.basename;
     items.push({
-      id: String(fm.id ?? slugifyItemName(name)),
+      id: asOptionalString(fm.id) ?? slugifyItemName(name),
       name,
       category: asCategory(fm.category),
       rarity: asRarity(fm.rarity),
       requiresAttunement: Boolean(fm.requiresAttunement),
-      attunementNote: fm.attunementNote ? String(fm.attunementNote) : undefined,
-      cost: fm.cost ? String(fm.cost) : undefined,
+      attunementNote: asOptionalString(fm.attunementNote),
+      cost: asOptionalString(fm.cost),
       weight: fm.weight != null ? Number(fm.weight) : undefined,
       magicBonus: fm.magicBonus != null ? Number(fm.magicBonus) : undefined,
-      damageDice: fm.damageDice ? String(fm.damageDice) : undefined,
-      damageType: fm.damageType ? String(fm.damageType) : undefined,
+      damageDice: asOptionalString(fm.damageDice),
+      damageType: asOptionalString(fm.damageType),
       weaponAbility: asAbility(fm.weaponAbility),
       rangeNormalFt: fm.rangeNormalFt != null ? Number(fm.rangeNormalFt) : undefined,
       rangeLongFt: fm.rangeLongFt != null ? Number(fm.rangeLongFt) : undefined,
@@ -223,7 +223,7 @@ export async function loadVaultItems(
       strMinimum: fm.strMinimum != null ? Number(fm.strMinimum) : undefined,
       maxCharges: fm.maxCharges != null ? Number(fm.maxCharges) : undefined,
       chargeRecharge: asRestType(fm.chargeRecharge),
-      description: body || String(fm.description ?? ''),
+      description: body || asOptionalString(fm.description) || '',
       source: 'Vault',
       sourcePath: file.path,
     });
