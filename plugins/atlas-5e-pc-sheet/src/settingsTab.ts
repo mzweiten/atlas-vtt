@@ -9,7 +9,7 @@ export class PcSheetSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    new Setting(containerEl).setName('Atlas VTT — 5e PC sheet settings').setHeading();
+    new Setting(containerEl).setName('Atlas VTT — 5e PC sheet').setHeading();
 
     const s = this.plugin.settings;
     const save = async (): Promise<void> => {
