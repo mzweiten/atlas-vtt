@@ -24,13 +24,13 @@ export default class AtlasActionWheelPlugin extends Plugin {
       (leaf: WorkspaceLeaf) => new ActionWheelView(leaf, () => this.api)
     );
 
-    this.addRibbonIcon('crosshair', 'Open 5e Action Wheel', () => {
+    this.addRibbonIcon('crosshair', 'Open 5e action wheel', () => {
       void this.activateView();
     });
 
     this.addCommand({
       id: 'open-action-wheel',
-      name: 'Open 5e Action Wheel & Roll Requests',
+      name: 'Open 5e action wheel & roll requests',
       callback: () => void this.activateView(),
     });
 
@@ -41,7 +41,7 @@ export default class AtlasActionWheelPlugin extends Plugin {
       on(name: string, cb: (...args: unknown[]) => void): EventRef;
     };
     this.registerEvent(ws.on('atlas-vtt:api-ready', (api: unknown) => {
-      if (api && typeof api === 'object') this.attachApi(api as AtlasApiLike);
+      if (api && typeof api === 'object') this.attachApi(api);
     }));
     this.registerEvent(ws.on('atlas-vtt:api-unload', () => this.detachApi()));
     this.registerEvent(ws.on(SHARED_EVENTS.PC_DATA_UPDATED, () => this.refreshViews()));
@@ -74,9 +74,11 @@ export default class AtlasActionWheelPlugin extends Plugin {
       this.menuStop = api.tokens.addMenuItem({
         title: 'Open Action Wheel',
         icon: 'crosshair',
-        onClick: async (tok) => {
-          const view = await this.activateView();
-          if (view && tok.id) view.focusActor(`tok:${tok.id}`);
+        onClick: (tok) => {
+          void (async () => {
+            const view = await this.activateView();
+            if (view && tok.id) view.focusActor(`tok:${tok.id}`);
+          })();
         },
       });
     }
