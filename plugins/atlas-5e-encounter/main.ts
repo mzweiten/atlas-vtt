@@ -39,13 +39,13 @@ export default class AtlasEncounterPlugin extends Plugin {
 
     this.registerView(VIEW_TYPE_ENCOUNTER, (leaf: WorkspaceLeaf) => new EncounterView(leaf, this.atlas));
 
-    this.addRibbonIcon('swords', 'Open 5e Encounter & AoE', () => {
+    this.addRibbonIcon('swords', 'Open 5e encounter & AoE', () => {
       void this.activateView();
     });
 
     this.addCommand({
       id: 'open-encounter-pane',
-      name: 'Open 5e Encounter & AoE pane',
+      name: 'Open 5e encounter & AoE pane',
       callback: () => void this.activateView(),
     });
   }

@@ -400,7 +400,7 @@ export class ActionWheelView extends ItemView {
   }
 
   private renderRequestsTab(el: HTMLElement): void {
-    el.createEl('h4', { text: 'Create DM Roll Request' });
+    el.createEl('h4', { text: 'Create DM roll request' });
     const promptInput = el.createEl('input', {
       type: 'text',
       placeholder: 'Optional prompt (e.g. Spot the hidden trap)',
@@ -412,14 +412,14 @@ export class ActionWheelView extends ItemView {
     };
 
     const dcRow = el.createDiv({ cls: 'a5e-inline-controls' });
-    dcRow.createSpan({ text: 'DC:', cls: 'a5e-small a5e-bold' });
+    dcRow.createSpan({ text: 'Dc:', cls: 'a5e-small a5e-bold' });
     const dcInput = dcRow.createEl('input', { type: 'number', value: String(this.reqDc), cls: 'a5e-input a5e-input-xs' });
     dcInput.onchange = () => {
       this.reqDc = Math.max(1, Number(dcInput.value) || 10);
     };
 
     // Target tokens
-    el.createDiv({ text: 'Target Tokens', cls: 'a5e-label' });
+    el.createDiv({ text: 'Target tokens', cls: 'a5e-label' });
     const tokGrid = el.createDiv({ cls: 'a5e-inline-controls' });
     for (const actor of this.actors) {
       const checked = this.selectedReqTokenIds.has(actor.id);
@@ -440,7 +440,7 @@ export class ActionWheelView extends ItemView {
       ...SKILL_ROLL_OPTIONS,
       ...TOOL_ROLL_OPTIONS,
     ];
-    el.createDiv({ text: 'Choose Roll Options (Abilities, Saves, Skills & Tools)', cls: 'a5e-label' });
+    el.createDiv({ text: 'Choose roll options (abilities, saves, skills & tools)', cls: 'a5e-label' });
     const optGrid = el.createDiv({ cls: 'a5e-inline-controls' });
     for (const opt of allChoices) {
       const checked = this.selectedReqOptions.has(opt.id);
@@ -455,7 +455,7 @@ export class ActionWheelView extends ItemView {
       };
     }
 
-    const sendBtn = el.createEl('button', { text: 'Broadcast Roll Request', cls: 'a5e-btn-sm mod-cta' });
+    const sendBtn = el.createEl('button', { text: 'Broadcast roll request', cls: 'a5e-btn-sm mod-cta' });
     sendBtn.onclick = () => {
       const targets = this.actors.filter((a) => this.selectedReqTokenIds.has(a.id));
       const opts = allChoices.filter((o) => this.selectedReqOptions.has(o.id));
@@ -483,7 +483,7 @@ export class ActionWheelView extends ItemView {
     };
 
     // Pending queue
-    el.createEl('h4', { text: 'Pending Roll Requests' });
+    el.createEl('h4', { text: 'Pending roll requests' });
     for (const req of this.rollRequests) {
       const card = el.createDiv({ cls: 'a5e-eval-card' });
       card.createDiv({ text: `Who: ${req.targetNames.join(', ')}`, cls: 'a5e-bold a5e-small' });

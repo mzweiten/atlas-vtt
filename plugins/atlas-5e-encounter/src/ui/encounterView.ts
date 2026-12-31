@@ -76,7 +76,7 @@ export class EncounterView extends ItemView {
   }
 
   getDisplayText(): string {
-    return '5e Encounter & AoE';
+    return '5e encounter & AoE';
   }
 
   getIcon(): string {
@@ -103,7 +103,7 @@ export class EncounterView extends ItemView {
     el.addClass('a5e-enc-pane');
 
     const head = el.createDiv({ cls: 'a5e-enc-head' });
-    head.createEl('h3', { text: '5e Encounter & AoE', cls: 'a5e-enc-title' });
+    head.createEl('h3', { text: '5e encounter & AoE', cls: 'a5e-enc-title' });
     head.createSpan({
       text: this.atlas.isConnected() ? 'Atlas Connected' : 'Standalone',
       cls: this.atlas.isConnected() ? 'a5e-tag a5e-tag-accent' : 'a5e-tag',
