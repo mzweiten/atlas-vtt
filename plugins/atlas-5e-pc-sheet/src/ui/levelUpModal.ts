@@ -92,7 +92,7 @@ export class LevelUpModal extends Modal {
       this.render();
     };
 
-    const createSubBtn = subRow.createEl('button', { text: 'New note', cls: 'a5e-btn-sm', title: 'Generate custom subclass Markdown template in Vault' });
+    const createSubBtn = subRow.createEl('button', { text: 'New note', cls: 'a5e-btn-sm', title: 'Generate custom subclass Markdown template in vault' });
     createSubBtn.onclick = async () => {
       const name = this.subclassName || `Custom ${chosen.name} Subclass`;
       const folder = normalizePath('5e/Subclasses');

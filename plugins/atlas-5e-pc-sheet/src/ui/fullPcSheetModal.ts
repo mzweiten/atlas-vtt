@@ -308,7 +308,7 @@ export class FullPcSheetModal extends Modal {
     }
 
     if (byLevel.size === 0) {
-      el.createEl('p', { cls: 'a5e-muted', text: 'No spells added yet. Click "+ add spell" to pick from SRD 5.1 or your Vault homebrew folder.' });
+      el.createEl('p', { cls: 'a5e-muted', text: 'No spells added yet. Click "+ add spell" to pick from SRD 5.1 or your vault homebrew folder.' });
       return;
     }
 

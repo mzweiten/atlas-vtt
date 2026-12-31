@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable no-restricted-globals */
 /**
  * Populates plugins/atlas-5e-pc-sheet/src/data/srdItems.ts with official SRD 5.1 (2014)
  * equipment and magic items fetched from the open-source D&D 5e SRD API:

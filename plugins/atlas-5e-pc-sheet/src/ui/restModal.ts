@@ -99,7 +99,7 @@ export class RestModal extends Modal {
     el.createEl('h2', { text: `Long Rest — ${this.sheet.name}` });
     el.createEl('p', {
       cls: 'a5e-muted',
-      text: 'Restores HP to max, clears temp HP and death saves, recovers half your total Hit Dice (min 1), and resets all spell slots, pact magic, and short/long/dawn features.',
+      text: 'Restores HP to max, clears temp HP and death saves, recovers half your total hit dice (min 1), and resets all spell slots, pact magic, and short/long/dawn features.',
     });
 
     const footer = el.createDiv({ cls: 'a5e-modal-footer' });

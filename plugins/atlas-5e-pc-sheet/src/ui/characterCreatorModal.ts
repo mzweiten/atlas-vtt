@@ -266,7 +266,7 @@ export class CharacterCreatorModal extends Modal {
     }
 
     if (this.statMethod === 'roll') {
-      const reroll = modeRow.createEl('button', { text: 'Re-roll All', cls: 'a5e-btn-sm' });
+      const reroll = modeRow.createEl('button', { text: 'Re-roll all', cls: 'a5e-btn-sm' });
       reroll.onclick = () => {
         this.rollAllAbilities();
         this.render();

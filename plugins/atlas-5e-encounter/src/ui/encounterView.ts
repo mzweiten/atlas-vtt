@@ -144,7 +144,7 @@ export class EncounterView extends ItemView {
       this.activeIndex = res.activeIndex;
       this.round = res.round;
       if (res.lairTriggered) {
-        new Notice('Lair Action triggered (Initiative 20)!');
+        new Notice('Lair action triggered (initiative 20)!');
       }
       this.render();
     };

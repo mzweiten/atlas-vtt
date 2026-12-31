@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable no-restricted-globals */
 /**
  * Populates plugins/atlas-5e-pc-sheet/src/data/srdSpells.ts with all SRD 5.1 (2014) spells
  * fetched from the open-source D&D 5e SRD API (https://www.dnd5eapi.co/api/2014/spells).
