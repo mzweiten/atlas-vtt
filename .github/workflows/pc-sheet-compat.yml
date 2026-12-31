@@ -49,7 +49,7 @@ jobs:
           grep -q "atlas-vtt:api-unload" src/app/api/atlasApi.ts
           grep -q "addMenuItem" src/app/api/atlasApi.ts
           grep -q "setColour" src/app/api/atlasApi.ts
-          grep -q "roll(" src/app/api/atlasApi.ts
+          grep -qE "roll\s*[:(]" src/app/api/atlasApi.ts
           echo "✅ Public Atlas API hooks verified."
 
   build-and-test-plugins:
