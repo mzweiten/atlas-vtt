@@ -1,0 +1,103 @@
+name: 5e Companion Plugins — Compatibility & Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - beta
+      - 'plugin/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pc-sheet-compat-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check-upstream-compat:
+    name: Upstream Atlas VTT Compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check clean mergeability against upstream beta/main
+        run: |
+          git remote add upstream https://github.com/atlas-vtt/atlas-vtt.git || true
+          git fetch upstream main beta --depth=50
+
+          for branch in beta main; do
+            echo "Checking compatibility against upstream/$branch..."
+            if git merge-tree --write-tree HEAD "upstream/$branch" > /dev/null 2>&1; then
+              echo "✅ Clean merge with upstream/$branch (no conflicts)."
+            else
+              echo "::warning::Merge conflict detected against upstream/$branch."
+              git merge-tree --write-tree HEAD "upstream/$branch" || true
+            fi
+          done
+
+      - name: Verify upstream public API contract used by companion plugins
+        run: |
+          test -f src/app/api/atlasApi.ts || { echo "::error::Missing src/app/api/atlasApi.ts"; exit 1; }
+          grep -q "atlas-vtt:api-ready" src/app/api/atlasApi.ts
+          grep -q "atlas-vtt:api-unload" src/app/api/atlasApi.ts
+          grep -q "addMenuItem" src/app/api/atlasApi.ts
+          grep -q "setColour" src/app/api/atlasApi.ts
+          grep -q "roll(" src/app/api/atlasApi.ts
+          echo "✅ Public Atlas API hooks verified."
+
+  build-and-test-plugins:
+    name: Build & Test (${{ matrix.plugin }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [atlas-5e-pc-sheet, atlas-5e-encounter, atlas-5e-action-wheel]
+    defaults:
+      run:
+        working-directory: plugins/${{ matrix.plugin }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build ready-to-drop Obsidian plugin assets
+        run: npm run build:ci
+
+      - name: Verify dist assets
+        run: |
+          for file in main.js manifest.json styles.css; do
+            test -s "dist/$file" || { echo "::error::Missing dist/$file"; exit 1; }
+          done
+          ls -lh dist/
+
+      - name: Upload ready-to-drop Obsidian plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.plugin }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            plugins/${{ matrix.plugin }}/dist/main.js
+            plugins/${{ matrix.plugin }}/dist/manifest.json
+            plugins/${{ matrix.plugin }}/dist/styles.css
+          if-no-files-found: error
+          retention-days: 30

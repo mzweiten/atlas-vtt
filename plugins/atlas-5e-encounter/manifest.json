@@ -1,0 +1,10 @@
+{
+  "id": "atlas-5e-encounter",
+  "name": "Atlas VTT - 5e Encounter & AoE",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.7",
+  "description": "D&D 5e (2014) encounter tracker with PC/NPC statuses, Legendary Actions, Lair Actions, Easy/Hard/Deadly balancer, loot/gold tables, XP award, vertical elevation plane, and Cone/Line/Cube/Cylinder/Freeform AoE hit-testing.",
+  "author": "mzweiten",
+  "authorUrl": "https://github.com/mzweiten/atlas-vtt",
+  "isDesktopOnly": true
+}

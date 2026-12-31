@@ -1,0 +1,20 @@
+{
+  "name": "atlas-5e-encounter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "D&D 5e (2014) encounter tracker, balancer, elevation plane, and AoE template tool for Atlas VTT.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:ci": "node build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.8.7",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.0"
+  }
+}
