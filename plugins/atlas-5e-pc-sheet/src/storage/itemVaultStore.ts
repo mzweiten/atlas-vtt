@@ -173,13 +173,14 @@ function asAbility(val: unknown): AbilityKey | undefined {
   }
   return undefined;
 }
-
 function asRestType(val: unknown): RestType {
   const s = (typeof val === 'string' ? val : 'none').toLowerCase();
   if (s === 'short' || s === 'long' || s === 'dawn' || s === 'none') return s;
   return 'none';
 }
-
+function asOptionalString(val: unknown): string | undefined {
+  return typeof val === 'string' && val.trim() ? val : undefined;
+}
 export async function loadVaultItems(
   app: App,
   folder: string = DEFAULT_ITEMS_FOLDER
