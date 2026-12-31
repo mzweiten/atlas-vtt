@@ -6,8 +6,8 @@ export class PcSheetSettingTab extends PluginSettingTab {
     super(app, plugin);
   }
 
-  getSettingDefinitions(): readonly unknown[] {
-    return [];
+  override getSettingDefinitions(): ReturnType<PluginSettingTab['getSettingDefinitions']> {
+      return [];
   }
 
   display(): void {

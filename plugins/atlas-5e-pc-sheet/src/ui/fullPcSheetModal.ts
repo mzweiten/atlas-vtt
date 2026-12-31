@@ -31,7 +31,7 @@ type TabId = 'overview' | 'spells' | 'features' | 'rest';
 
 export class FullPcSheetModal extends Modal {
   private activeTab: TabId = 'overview';
-  private saveTimer: ReturnType<typeof setTimeout> | null = null;
+  private saveTimer: number | null = null;
 
   constructor(
     app: App,
