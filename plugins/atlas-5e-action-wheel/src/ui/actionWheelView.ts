@@ -49,7 +49,7 @@ export class ActionWheelView extends ItemView {
   }
 
   getDisplayText(): string {
-    return '5e Action Wheel';
+    return '5e action wheel';
   }
 
   getIcon(): string {
@@ -214,8 +214,8 @@ export class ActionWheelView extends ItemView {
     el.addClass('a5e-wheel-pane');
 
     const head = el.createDiv({ cls: 'a5e-wheel-head' });
-    head.createEl('h3', { text: '5e Action Wheel', cls: 'a5e-wheel-title' });
-    const reqBtn = head.createEl('button', { text: 'Request Roll', cls: 'a5e-btn-sm mod-cta' });
+    head.createEl('h3', { text: '5e action wheel', cls: 'a5e-wheel-title' });
+    const reqBtn = head.createEl('button', { text: 'Request roll', cls: 'a5e-btn-sm mod-cta' });
     reqBtn.onclick = () => {
       this.activeTab = 'requests';
       this.render();
@@ -223,7 +223,7 @@ export class ActionWheelView extends ItemView {
 
     const tabs = el.createDiv({ cls: 'a5e-tabs' });
     const t1 = tabs.createEl('button', {
-      text: 'Action Wheel & Range',
+      text: 'Action wheel & range',
       cls: this.activeTab === 'wheel' ? 'a5e-tab a5e-tab-active' : 'a5e-tab',
     });
     t1.onclick = () => {
@@ -271,48 +271,57 @@ export class ActionWheelView extends ItemView {
     const chosenAction = actions.find((a) => a.id === this.selectedActionId) ?? actions[0];
 
     // Radial SVG Action Wheel
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 280 280');
-    svg.classList.add('a5e-wheel-svg');
+    const svg = el.createSvg('svg', {
+      cls: 'a5e-wheel-svg',
+      attr: { viewBox: '0 0 280 280' },
+    });
 
     const cx = 140;
     const cy = 140;
     // Range rings (decorative preview scaled to chosen action)
-    const outerRing = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    outerRing.setAttribute('cx', String(cx));
-    outerRing.setAttribute('cy', String(cy));
-    outerRing.setAttribute('r', '128');
-    outerRing.setAttribute('fill', 'none');
-    outerRing.setAttribute('stroke', chosenAction?.isRanged ? '#f59e0b' : 'var(--background-modifier-border)');
-    outerRing.setAttribute('stroke-dasharray', '5 4');
-    svg.appendChild(outerRing);
+    svg.createSvg('circle', {
+      attr: {
+        cx: String(cx),
+        cy: String(cy),
+        r: '128',
+        fill: 'none',
+        stroke: chosenAction?.isRanged ? '#f59e0b' : 'var(--background-modifier-border)',
+        'stroke-dasharray': '5 4',
+      },
+    });
 
-    const innerRing = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    innerRing.setAttribute('cx', String(cx));
-    innerRing.setAttribute('cy', String(cy));
-    innerRing.setAttribute('r', '94');
-    innerRing.setAttribute('fill', 'var(--background-secondary)');
-    innerRing.setAttribute('stroke', 'var(--interactive-accent)');
-    innerRing.setAttribute('stroke-width', '2');
-    svg.appendChild(innerRing);
+    svg.createSvg('circle', {
+      attr: {
+        cx: String(cx),
+        cy: String(cy),
+        r: '94',
+        fill: 'var(--background-secondary)',
+        stroke: 'var(--interactive-accent)',
+        'stroke-width': '2',
+      },
+    });
 
     // Center hub
-    const hub = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    hub.setAttribute('cx', String(cx));
-    hub.setAttribute('cy', String(cy));
-    hub.setAttribute('r', '34');
-    hub.setAttribute('fill', 'var(--interactive-accent)');
-    svg.appendChild(hub);
+    svg.createSvg('circle', {
+      attr: {
+        cx: String(cx),
+        cy: String(cy),
+        r: '34',
+        fill: 'var(--interactive-accent)',
+      },
+    });
 
-    const hubText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    hubText.setAttribute('x', String(cx));
-    hubText.setAttribute('y', String(cy + 4));
-    hubText.setAttribute('text-anchor', 'middle');
-    hubText.setAttribute('font-size', '10');
-    hubText.setAttribute('font-weight', '700');
-    hubText.setAttribute('fill', 'var(--text-on-accent)');
+    const hubText = svg.createSvg('text', {
+      attr: {
+        x: String(cx),
+        y: String(cy + 4),
+        'text-anchor': 'middle',
+        'font-size': '10',
+        'font-weight': '700',
+        fill: 'var(--text-on-accent)',
+      },
+    });
     hubText.textContent = attacker.name.slice(0, 10);
-    svg.appendChild(hubText);
 
     // Radial action nodes around wheel
     const wheelActions = actions.slice(0, 8);
@@ -322,34 +331,34 @@ export class ActionWheelView extends ItemView {
       const ry = cy + Math.sin(angle) * 76;
       const isSelected = chosenAction?.id === act.id;
 
-      const node = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      node.style.cursor = 'pointer';
+      const node = svg.createSvg('g', { cls: 'a5e-wheel-node' });
       node.addEventListener('click', () => {
         this.selectedActionId = act.id;
         this.render();
       });
 
-      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      dot.setAttribute('cx', String(rx));
-      dot.setAttribute('cy', String(ry));
-      dot.setAttribute('r', isSelected ? '24' : '20');
-      dot.setAttribute('fill', isSelected ? 'var(--interactive-accent)' : 'var(--background-primary)');
-      dot.setAttribute('stroke', act.kind === 'spell' ? '#8b5cf6' : 'var(--text-muted)');
-      dot.setAttribute('stroke-width', isSelected ? '2.5' : '1.5');
-      node.appendChild(dot);
+      node.createSvg('circle', {
+        attr: {
+          cx: String(rx),
+          cy: String(ry),
+          r: isSelected ? '24' : '20',
+          fill: isSelected ? 'var(--interactive-accent)' : 'var(--background-primary)',
+          stroke: act.kind === 'spell' ? '#8b5cf6' : 'var(--text-muted)',
+          'stroke-width': isSelected ? '2.5' : '1.5',
+        },
+      });
 
-      const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      label.setAttribute('x', String(rx));
-      label.setAttribute('y', String(ry + 3));
-      label.setAttribute('text-anchor', 'middle');
-      label.setAttribute('font-size', '8');
-      label.setAttribute('fill', isSelected ? 'var(--text-on-accent)' : 'var(--text-normal)');
+      const label = node.createSvg('text', {
+        attr: {
+          x: String(rx),
+          y: String(ry + 3),
+          'text-anchor': 'middle',
+          'font-size': '8',
+          fill: isSelected ? 'var(--text-on-accent)' : 'var(--text-normal)',
+        },
+      });
       label.textContent = act.name.slice(0, 7);
-      node.appendChild(label);
-
-      svg.appendChild(node);
     });
-    el.appendChild(svg);
 
     // Evaluation & Roll Card
     if (chosenAction && target) {
