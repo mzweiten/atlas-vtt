@@ -34,13 +34,13 @@ export default class AtlasPcSheetPlugin extends Plugin {
       );
     });
 
-    this.addRibbonIcon('scroll-text', 'Open 5e PC Sheet Pane', () => {
+    this.addRibbonIcon('scroll-text', 'Open 5e PC sheet pane', () => {
       void this.activateCompactView();
     });
 
     this.addCommand({
       id: 'open-compact-pc-pane',
-      name: 'Open 5e PC Sheet pane',
+      name: 'Open 5e PC sheet pane',
       callback: () => void this.activateCompactView(),
     });
 

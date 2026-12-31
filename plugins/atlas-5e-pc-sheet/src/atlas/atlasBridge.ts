@@ -55,7 +55,7 @@ export class AtlasBridge {
 
     const readyRef = ws.on('atlas-vtt:api-ready', (api: unknown) => {
       if (api && typeof api === 'object') {
-        this.attach(api as PublicAtlasApi);
+        this.attach(api);
       }
     });
     const unloadRef = ws.on('atlas-vtt:api-unload', () => {

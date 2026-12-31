@@ -16,7 +16,7 @@ export class FeaturePickerModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass('a5e-modal');
-    contentEl.createEl('h2', { text: 'Add Feat or Custom Feature' });
+    contentEl.createEl('h2', { text: 'Add feat or custom feature' });
 
     const search = contentEl.createEl('input', {
       type: 'search',
@@ -31,7 +31,7 @@ export class FeaturePickerModal extends Modal {
     this.renderList(listEl);
 
     // Quick inline custom entry creator
-    contentEl.createEl('h3', { text: 'Create Custom Entry' });
+    contentEl.createEl('h3', { text: 'Create custom entry' });
     const form = contentEl.createDiv({ cls: 'a5e-form-grid' });
     const nameInput = form.createEl('input', { type: 'text', placeholder: 'Name (e.g. Lucky, Homebrew Boon)', cls: 'a5e-input' });
     const kindSelect = form.createEl('select', { cls: 'a5e-select' });
@@ -45,7 +45,7 @@ export class FeaturePickerModal extends Modal {
       rechargeSelect.createEl('option', { value: r, text: `Recharge: ${r}` });
     }
     const descInput = contentEl.createEl('textarea', { placeholder: 'Description / rules text…', cls: 'a5e-textarea' });
-    const addBtn = contentEl.createEl('button', { text: 'Add Custom Entry', cls: 'mod-cta' });
+    const addBtn = contentEl.createEl('button', { text: 'Add custom entry', cls: 'mod-cta' });
     addBtn.onclick = () => {
       const name = nameInput.value.trim();
       if (!name) {

@@ -49,7 +49,7 @@ jobs:
           grep -q "atlas-vtt:api-unload" src/app/api/atlasApi.ts
           grep -q "addMenuItem" src/app/api/atlasApi.ts
           grep -q "setColour" src/app/api/atlasApi.ts
-          grep -q "roll(" src/app/api/atlasApi.ts
+          grep -qE "roll\s*[:(]" src/app/api/atlasApi.ts
           echo "✅ Public Atlas API hooks verified."
 
   build-and-test-plugins:
@@ -72,17 +72,26 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Prepare CI log directory
+        run: mkdir -p ci-logs
+
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund 2>&1 | tee ci-logs/install.log
 
       - name: Typecheck
-        run: npm run typecheck
+        run: |
+          set -o pipefail
+          npm run typecheck 2>&1 | tee ci-logs/typecheck.log
 
-      - name: Run unit tests
-        run: npm test
+      - name: Run unit tests (fast threaded Vitest)
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee ci-logs/test.log
 
       - name: Build ready-to-drop Obsidian plugin assets
-        run: npm run build:ci
+        run: |
+          set -o pipefail
+          npm run build:ci 2>&1 | tee ci-logs/build.log
 
       - name: Verify dist assets
         run: |
@@ -91,7 +100,44 @@ jobs:
           done
           ls -lh dist/
 
+      - name: Generate compact error summary for Gemini chat
+        if: failure()
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const stripAnsi = (s) => s.replace(/\x1B\[[0-9;]*[A-Za-z]/g, "");
+            const dir = "ci-logs";
+            const out = [`# Error summary: ${{ matrix.plugin }}`, ""];
+            for (const f of ["install.log", "typecheck.log", "test.log", "build.log"]) {
+              const p = path.join(dir, f);
+              if (!fs.existsSync(p)) continue;
+              const lines = stripAnsi(fs.readFileSync(p, "utf8"))
+                .split(/\r?\n/)
+                .filter((l) => /error|fail|warning|TS\d+|AssertionError|Cannot find/i.test(l))
+                .slice(0, 80);
+              if (lines.length) {
+                out.push(`## ${f}`, ...lines, "");
+              }
+            }
+            const text = out.join("\n").trim() + "\n";
+            fs.writeFileSync("ci-logs/gemini-error-summary.txt", text, "utf8");
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "```text\n" + text + "```\n");
+            }
+          '
+
+      - name: Upload Gemini error summary on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gemini-errors-${{ matrix.plugin }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: plugins/${{ matrix.plugin }}/ci-logs/gemini-error-summary.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload ready-to-drop Obsidian plugin artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.plugin }}-${{ github.event.pull_request.head.sha || github.sha }}

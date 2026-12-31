@@ -53,7 +53,7 @@ export class LevelUpModal extends Modal {
     // Class Picker
     const row = contentEl.createDiv({ cls: 'a5e-form-grid' });
     const clsWrap = row.createDiv({ cls: 'a5e-field' });
-    clsWrap.createDiv({ text: 'Class to Level', cls: 'a5e-label' });
+    clsWrap.createDiv({ text: 'Class to level', cls: 'a5e-label' });
     const clsSelect = clsWrap.createEl('select', { cls: 'a5e-select' });
     for (const opt of classOptions) {
       const cur = this.sheet.classes.find((c) => c.id === opt.id);
@@ -92,7 +92,7 @@ export class LevelUpModal extends Modal {
       this.render();
     };
 
-    const createSubBtn = subRow.createEl('button', { text: 'New Note', cls: 'a5e-btn-sm', title: 'Generate custom subclass Markdown template in Vault' });
+    const createSubBtn = subRow.createEl('button', { text: 'New note', cls: 'a5e-btn-sm', title: 'Generate custom subclass Markdown template in vault' });
     createSubBtn.onclick = async () => {
       const name = this.subclassName || `Custom ${chosen.name} Subclass`;
       const folder = normalizePath('5e/Subclasses');
@@ -138,7 +138,7 @@ export class LevelUpModal extends Modal {
 
     // Level-Up Checklist
     const checklist = buildLevelUpChecklist(this.sheet, chosen.id, chosen.name, newClassLevel, this.subclassName);
-    contentEl.createEl('h3', { text: 'Level-Up Checklist' });
+    contentEl.createEl('h3', { text: 'Level-Up checklist' });
     const listEl = contentEl.createDiv({ cls: 'a5e-picker-list' });
     for (const item of checklist) {
       const r = listEl.createDiv({ cls: 'a5e-skill-row' });

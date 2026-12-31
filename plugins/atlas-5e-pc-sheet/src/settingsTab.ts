@@ -6,10 +6,14 @@ export class PcSheetSettingTab extends PluginSettingTab {
     super(app, plugin);
   }
 
+  override getSettingDefinitions(): ReturnType<PluginSettingTab['getSettingDefinitions']> {
+    return [];
+  }
+
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl('h2', { text: 'Atlas VTT — 5e PC Sheet Settings' });
+    new Setting(containerEl).setName('Atlas VTT — 5e PC sheet').setHeading();
 
     const s = this.plugin.settings;
     const save = async (): Promise<void> => {
@@ -44,7 +48,7 @@ export class PcSheetSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName('Homebrew feats folder')
-      .setDesc('Markdown notes in this folder appear in the Feat & Feature picker.')
+      .setDesc('Markdown notes in this folder appear in the feat & feature picker.')
       .addText((t) =>
         t
           .setPlaceholder('5e/Feats')

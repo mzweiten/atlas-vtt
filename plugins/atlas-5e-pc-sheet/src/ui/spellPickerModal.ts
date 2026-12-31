@@ -20,7 +20,7 @@ export class SpellPickerModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.addClass('a5e-modal');
-    contentEl.createEl('h2', { text: 'Add Spell (SRD 5.1 & Vault)' });
+    contentEl.createEl('h2', { text: 'Add spell (SRD 5.1 & vault)' });
 
     const controls = contentEl.createDiv({ cls: 'a5e-filter-bar' });
     const search = controls.createEl('input', {
@@ -34,7 +34,7 @@ export class SpellPickerModal extends Modal {
     };
 
     const lvlSelect = controls.createEl('select', { cls: 'a5e-select' });
-    lvlSelect.createEl('option', { value: 'all', text: 'All Levels' });
+    lvlSelect.createEl('option', { value: 'all', text: 'All levels' });
     for (let i = 0; i <= 9; i++) {
       lvlSelect.createEl('option', { value: String(i), text: i === 0 ? 'Cantrip' : `Level ${i}` });
     }
@@ -44,7 +44,7 @@ export class SpellPickerModal extends Modal {
     };
 
     const clsSelect = controls.createEl('select', { cls: 'a5e-select' });
-    clsSelect.createEl('option', { value: '', text: 'All Classes' });
+    clsSelect.createEl('option', { value: '', text: 'All classes' });
     const allClassNames = [...new Set([...this.pcClasses, 'bard', 'cleric', 'druid', 'paladin', 'ranger', 'sorcerer', 'warlock', 'wizard'])];
     for (const c of allClassNames) {
       clsSelect.createEl('option', { value: c, text: c.charAt(0).toUpperCase() + c.slice(1) });
@@ -71,7 +71,7 @@ export class SpellPickerModal extends Modal {
     });
 
     if (matches.length === 0) {
-      container.createEl('p', { cls: 'a5e-muted', text: 'No matching spells found. Drop markdown spell notes in your configured homebrew folder to add more.' });
+      container.createEl('p', { cls: 'a5e-muted', text: 'No matching spells found. Drop Markdown spell notes in your configured homebrew folder to add more.' });
       return;
     }
 

@@ -53,7 +53,7 @@ export class CustomItemWizardModal extends Modal {
 
   constructor(
     app: App,
-    private readonly settings: PluginSettings,
+    settings: PluginSettings,
     private readonly onCreated?: (file: TFile | null, item: ItemEntry) => void
   ) {
     super(app);
@@ -86,7 +86,7 @@ export class CustomItemWizardModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
 
-    contentEl.createEl('h2', { text: 'Custom Item Wizard' });
+    contentEl.createEl('h2', { text: 'Custom item wizard' });
     const steps = ['1. Pick Template', '2. Customize Item', '3. Save & Equip'];
     const bar = contentEl.createDiv({ cls: 'a5e-tabs' });
     steps.forEach((label, idx) => {
@@ -105,9 +105,7 @@ export class CustomItemWizardModal extends Modal {
     else if (this.step === 1) this.renderStepCustomize(body);
     else this.renderStepSave(body);
 
-    const footer = contentEl.createDiv({ cls: 'a5e-inline-controls' });
-    footer.style.marginTop = '16px';
-    footer.style.justifyContent = 'space-between';
+    const footer = contentEl.createDiv({ cls: 'a5e-inline-controls a5e-wizard-footer' });
 
     const back = footer.createEl('button', { text: '← Back', cls: 'a5e-btn-sm' });
     back.disabled = this.step === 0;
@@ -125,7 +123,7 @@ export class CustomItemWizardModal extends Modal {
         this.render();
       };
     } else {
-      const createBtn = footer.createEl('button', { text: 'Create Item', cls: 'mod-cta' });
+      const createBtn = footer.createEl('button', { text: 'Create item', cls: 'mod-cta' });
       createBtn.onclick = () => void this.handleCreate();
     }
   }
@@ -141,16 +139,15 @@ export class CustomItemWizardModal extends Modal {
       type: 'text',
       placeholder: 'Search templates...',
       value: this.searchQuery,
-      cls: 'a5e-input',
+      cls: 'a5e-input a5e-flex-1',
     });
-    search.style.flex = '1';
     search.oninput = () => {
       this.searchQuery = search.value;
       renderList();
     };
 
     const catSelect = filters.createEl('select', { cls: 'a5e-select' });
-    catSelect.createEl('option', { value: 'all', text: 'All Categories' });
+    catSelect.createEl('option', { value: 'all', text: 'All categories' });
     for (const c of ITEM_CATEGORIES) {
       const opt = catSelect.createEl('option', { value: c, text: c });
       if (this.categoryFilter === c) opt.selected = true;
@@ -160,7 +157,7 @@ export class CustomItemWizardModal extends Modal {
       renderList();
     };
 
-    const blankBtn = filters.createEl('button', { text: 'Start Blank', cls: 'a5e-btn-sm' });
+    const blankBtn = filters.createEl('button', { text: 'Start blank', cls: 'a5e-btn-sm' });
     blankBtn.onclick = () => {
       this.templateName = undefined;
       this.draft = {
@@ -176,11 +173,9 @@ export class CustomItemWizardModal extends Modal {
       this.render();
     };
 
-    const listEl = container.createDiv({ cls: 'a5e-section' });
-    listEl.style.maxHeight = '320px';
-    listEl.style.overflowY = 'auto';
+    const listEl = container.createDiv({ cls: 'a5e-section a5e-wizard-list' });
 
-    const renderList = () => {
+    const renderList = (): void => {
       listEl.empty();
       const q = this.searchQuery.trim().toLowerCase();
       const filtered = this.templates.filter((t) => {
@@ -199,9 +194,7 @@ export class CustomItemWizardModal extends Modal {
       }
 
       for (const tpl of filtered.slice(0, 120)) {
-        const row = listEl.createDiv({ cls: 'a5e-mini-row' });
-        row.style.cursor = 'pointer';
-        row.style.padding = '6px 4px';
+        const row = listEl.createDiv({ cls: 'a5e-mini-row a5e-wizard-row' });
         const info = row.createDiv();
         info.createSpan({ text: tpl.name, cls: 'a5e-bold' });
         info.createSpan({
@@ -209,7 +202,7 @@ export class CustomItemWizardModal extends Modal {
           cls: 'a5e-muted a5e-small',
         });
 
-        const useBtn = row.createEl('button', { text: 'Use Template', cls: 'a5e-btn-sm' });
+        const useBtn = row.createEl('button', { text: 'Use template', cls: 'a5e-btn-sm' });
         useBtn.onclick = () => {
           this.templateName = tpl.name;
           this.draft = cloneItemAsTemplate(tpl);
@@ -230,21 +223,18 @@ export class CustomItemWizardModal extends Modal {
       });
     }
 
-    const addField = (label: string, build: (wrap: HTMLElement) => void) => {
-      const row = container.createDiv({ cls: 'a5e-field-row' });
-      row.style.marginTop = '8px';
+    const addField = (label: string, build: (wrap: HTMLElement) => void): void => {
+      const row = container.createDiv({ cls: 'a5e-field-row a5e-mt-sm' });
       row.createDiv({ text: label, cls: 'a5e-label' });
       build(row);
     };
 
     addField('Item Name', (row) => {
-      const input = row.createEl('input', { type: 'text', value: this.draft.name, cls: 'a5e-input' });
-      input.style.width = '100%';
+      const input = row.createEl('input', { type: 'text', value: this.draft.name, cls: 'a5e-input a5e-w-full' });
       input.oninput = () => (this.draft.name = input.value);
     });
 
-    const catRarityRow = container.createDiv({ cls: 'a5e-inline-controls' });
-    catRarityRow.style.marginTop = '8px';
+    const catRarityRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
     const catWrap = catRarityRow.createDiv();
     catWrap.createDiv({ text: 'Category', cls: 'a5e-label' });
@@ -268,7 +258,7 @@ export class CustomItemWizardModal extends Modal {
     rarSelect.onchange = () => (this.draft.rarity = rarSelect.value as ItemRarity);
 
     const bonusWrap = catRarityRow.createDiv();
-    bonusWrap.createDiv({ text: 'Magic Bonus', cls: 'a5e-label' });
+    bonusWrap.createDiv({ text: 'Magic bonus', cls: 'a5e-label' });
     const bonusInput = bonusWrap.createEl('input', {
       type: 'number',
       value: String(this.draft.magicBonus ?? 0),
@@ -276,8 +266,7 @@ export class CustomItemWizardModal extends Modal {
     });
     bonusInput.onchange = () => (this.draft.magicBonus = Number(bonusInput.value) || 0);
 
-    const econRow = container.createDiv({ cls: 'a5e-inline-controls' });
-    econRow.style.marginTop = '8px';
+    const econRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
     const costWrap = econRow.createDiv();
     costWrap.createDiv({ text: 'Cost', cls: 'a5e-label' });
@@ -302,14 +291,13 @@ export class CustomItemWizardModal extends Modal {
     const attCheck = attLabel.createEl('input', { type: 'checkbox' });
     attCheck.checked = this.draft.requiresAttunement;
     attCheck.onchange = () => (this.draft.requiresAttunement = attCheck.checked);
-    attLabel.createSpan({ text: 'Requires Attunement' });
+    attLabel.createSpan({ text: 'Requires attunement' });
 
     if (this.draft.category === 'weapon' || this.draft.category === 'magic-item') {
-      const weapRow = container.createDiv({ cls: 'a5e-inline-controls' });
-      weapRow.style.marginTop = '8px';
+      const weapRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
       const diceWrap = weapRow.createDiv();
-      diceWrap.createDiv({ text: 'Damage Dice', cls: 'a5e-label' });
+      diceWrap.createDiv({ text: 'Damage dice', cls: 'a5e-label' });
       const diceIn = diceWrap.createEl('input', {
         type: 'text',
         value: this.draft.damageDice ?? '',
@@ -319,7 +307,7 @@ export class CustomItemWizardModal extends Modal {
       diceIn.oninput = () => (this.draft.damageDice = diceIn.value.trim() || undefined);
 
       const typeWrap = weapRow.createDiv();
-      typeWrap.createDiv({ text: 'Damage Type', cls: 'a5e-label' });
+      typeWrap.createDiv({ text: 'Damage type', cls: 'a5e-label' });
       const typeIn = typeWrap.createEl('input', {
         type: 'text',
         value: this.draft.damageType ?? '',
@@ -363,11 +351,10 @@ export class CustomItemWizardModal extends Modal {
     }
 
     if (this.draft.category === 'armor' || this.draft.category === 'shield') {
-      const acRow = container.createDiv({ cls: 'a5e-inline-controls' });
-      acRow.style.marginTop = '8px';
+      const acRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
       const baseWrap = acRow.createDiv();
-      baseWrap.createDiv({ text: 'Base AC / Shield Bonus', cls: 'a5e-label' });
+      baseWrap.createDiv({ text: 'Base AC / shield bonus', cls: 'a5e-label' });
       const baseIn = baseWrap.createEl('input', {
         type: 'number',
         value: String(this.draft.armorBaseAc ?? (this.draft.category === 'shield' ? 2 : 11)),
@@ -385,14 +372,13 @@ export class CustomItemWizardModal extends Modal {
       const stealthChk = stealthLbl.createEl('input', { type: 'checkbox' });
       stealthChk.checked = Boolean(this.draft.stealthDisadvantage);
       stealthChk.onchange = () => (this.draft.stealthDisadvantage = stealthChk.checked);
-      stealthLbl.createSpan({ text: 'Stealth Disadv.' });
+      stealthLbl.createSpan({ text: 'Stealth disadv.' });
     }
 
-    const chgRow = container.createDiv({ cls: 'a5e-inline-controls' });
-    chgRow.style.marginTop = '8px';
+    const chgRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
     const maxChgWrap = chgRow.createDiv();
-    maxChgWrap.createDiv({ text: 'Charges / Uses (0 = passive)', cls: 'a5e-label' });
+    maxChgWrap.createDiv({ text: 'Charges / uses (0 = passive)', cls: 'a5e-label' });
     const chgIn = maxChgWrap.createEl('input', {
       type: 'number',
       value: String(this.draft.maxCharges ?? 0),
@@ -410,10 +396,9 @@ export class CustomItemWizardModal extends Modal {
     rechSel.onchange = () => (this.draft.chargeRecharge = rechSel.value as RestType);
 
     addField('Description / Effects', (row) => {
-      const area = row.createEl('textarea', { cls: 'a5e-input' });
+      const area = row.createEl('textarea', { cls: 'a5e-input a5e-w-full' });
       area.value = this.draft.description;
       area.rows = 5;
-      area.style.width = '100%';
       area.oninput = () => (this.draft.description = area.value);
     });
   }
@@ -447,15 +432,13 @@ export class CustomItemWizardModal extends Modal {
       card.createEl('p', { cls: 'a5e-small', text: this.draft.description });
     }
 
-    const vaultRow = container.createEl('label', { cls: 'a5e-inline-controls' });
-    vaultRow.style.marginTop = '12px';
+    const vaultRow = container.createEl('label', { cls: 'a5e-inline-controls a5e-mt-md' });
     const vaultChk = vaultRow.createEl('input', { type: 'checkbox' });
     vaultChk.checked = this.saveToVault;
     vaultChk.onchange = () => (this.saveToVault = vaultChk.checked);
     vaultRow.createSpan({ text: `Save as reusable template in ${this.itemsFolder}/` });
 
-    const pcWrap = container.createDiv();
-    pcWrap.style.marginTop = '10px';
+    const pcWrap = container.createDiv({ cls: 'a5e-mt-md' });
     pcWrap.createDiv({ text: 'Also add to PC sheet (optional)', cls: 'a5e-label' });
     const pcSel = pcWrap.createEl('select', { cls: 'a5e-select' });
     pcSel.createEl('option', { value: '', text: '— Do not add to a PC —' });
@@ -499,7 +482,7 @@ export class CustomItemWizardModal extends Modal {
     if (createdFile) {
       new Notice(`Saved custom item note: ${createdFile.path}`);
     } else if (!this.selectedPcPath) {
-      new Notice('Select "Save as reusable template" or choose a PC sheet.');
+      new Notice('Select "save as reusable template" or choose a PC sheet.');
       return;
     }
 

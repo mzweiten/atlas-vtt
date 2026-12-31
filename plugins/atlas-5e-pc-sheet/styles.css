@@ -321,3 +321,34 @@
     grid-template-columns: 1fr;
   }
 }
+
+.a5e-wizard-footer {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+
+.a5e-flex-1 {
+  flex: 1;
+}
+
+.a5e-w-full {
+  width: 100%;
+}
+
+.a5e-mt-sm {
+  margin-top: 8px;
+}
+
+.a5e-wizard-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.a5e-wizard-row {
+  cursor: pointer;
+  padding: 6px 4px;
+}
+
+.a5e-mt-md {
+  margin-top: 12px;
+}

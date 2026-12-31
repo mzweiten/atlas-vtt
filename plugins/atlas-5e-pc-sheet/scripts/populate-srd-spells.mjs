@@ -31,7 +31,7 @@ const concurrency = Math.max(1, Math.min(25, Number(concIdx !== -1 ? args[concId
 async function fetchJson(url, retries = 3) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
-      const res = await fetch(url, {
+      const res = await globalThis.fetch(url, {
         headers: { Accept: 'application/json' },
       });
       if (!res.ok) {

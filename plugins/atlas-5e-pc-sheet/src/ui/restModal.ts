@@ -66,7 +66,7 @@ export class RestModal extends Modal {
 
     const shortFeatures = this.sheet.features.filter((f) => f.recharge === 'short' && f.used > 0);
     if (shortFeatures.length > 0) {
-      el.createEl('h4', { text: 'Features to Reset' });
+      el.createEl('h4', { text: 'Features to reset' });
       const ul = el.createEl('ul', { cls: 'a5e-compact-list' });
       for (const f of shortFeatures) {
         ul.createEl('li', { text: `${f.name} (${f.used}/${f.maxUses} used)` });
@@ -83,7 +83,7 @@ export class RestModal extends Modal {
     const cancel = footer.createEl('button', { text: 'Cancel' });
     cancel.onclick = () => this.close();
 
-    const confirm = footer.createEl('button', { text: 'Take Short Rest', cls: 'mod-cta' });
+    const confirm = footer.createEl('button', { text: 'Take short rest', cls: 'mod-cta' });
     confirm.onclick = () => {
       const roller = this.rollDie ?? ((die: number) => Math.floor(Math.random() * die) + 1);
       const outcome = performShortRest(this.sheet, this.diceToSpend, roller);
@@ -99,14 +99,14 @@ export class RestModal extends Modal {
     el.createEl('h2', { text: `Long Rest — ${this.sheet.name}` });
     el.createEl('p', {
       cls: 'a5e-muted',
-      text: 'Restores HP to max, clears temp HP and death saves, recovers half your total Hit Dice (min 1), and resets all spell slots, Pact Magic, and short/long/dawn features.',
+      text: 'Restores HP to max, clears temp HP and death saves, recovers half your total hit dice (min 1), and resets all spell slots, pact magic, and short/long/dawn features.',
     });
 
     const footer = el.createDiv({ cls: 'a5e-modal-footer' });
     const cancel = footer.createEl('button', { text: 'Cancel' });
     cancel.onclick = () => this.close();
 
-    const confirm = footer.createEl('button', { text: 'Take Long Rest', cls: 'mod-cta' });
+    const confirm = footer.createEl('button', { text: 'Take long rest', cls: 'mod-cta' });
     confirm.onclick = () => {
       const outcome = performLongRest(this.sheet);
       this.onApply(outcome);

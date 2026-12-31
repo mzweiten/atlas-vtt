@@ -137,7 +137,7 @@ export function buildItemMarkdown(item: ItemEntry, templateFromName?: string): s
 }
 
 function asCategory(val: unknown): ItemCategory {
-  const s = String(val ?? 'other').toLowerCase();
+  const s = (typeof val === 'string' ? val : 'other').toLowerCase();
   const valid: ItemCategory[] = [
     'weapon',
     'armor',
@@ -153,7 +153,7 @@ function asCategory(val: unknown): ItemCategory {
 }
 
 function asRarity(val: unknown): ItemRarity {
-  const s = String(val ?? 'common').toLowerCase();
+  const s = (typeof val === 'string' ? val : 'common').toLowerCase();
   const valid: ItemRarity[] = [
     'common',
     'uncommon',
@@ -167,7 +167,7 @@ function asRarity(val: unknown): ItemRarity {
 }
 
 function asAbility(val: unknown): AbilityKey | undefined {
-  const s = String(val ?? '').toLowerCase();
+  const s = (typeof val === 'string' ? val : '').toLowerCase();
   if (s === 'str' || s === 'dex' || s === 'con' || s === 'int' || s === 'wis' || s === 'cha') {
     return s;
   }
@@ -175,9 +175,13 @@ function asAbility(val: unknown): AbilityKey | undefined {
 }
 
 function asRestType(val: unknown): RestType {
-  const s = String(val ?? 'none').toLowerCase();
+  const s = (typeof val === 'string' ? val : 'none').toLowerCase();
   if (s === 'short' || s === 'long' || s === 'dawn' || s === 'none') return s;
   return 'none';
+}
+
+function asOptionalString(val: unknown): string | undefined {
+  return typeof val === 'string' && val.trim() ? val : undefined;
 }
 
 export async function loadVaultItems(
@@ -197,19 +201,19 @@ export async function loadVaultItems(
       .replace(/^#\s+.*\n+/, '')
       .trim();
 
-    const name = String(fm.name ?? file.basename);
+    const name = asOptionalString(fm.name) ?? file.basename;
     items.push({
-      id: String(fm.id ?? slugifyItemName(name)),
+      id: asOptionalString(fm.id) ?? slugifyItemName(name),
       name,
       category: asCategory(fm.category),
       rarity: asRarity(fm.rarity),
       requiresAttunement: Boolean(fm.requiresAttunement),
-      attunementNote: fm.attunementNote ? String(fm.attunementNote) : undefined,
-      cost: fm.cost ? String(fm.cost) : undefined,
+      attunementNote: asOptionalString(fm.attunementNote),
+      cost: asOptionalString(fm.cost),
       weight: fm.weight != null ? Number(fm.weight) : undefined,
       magicBonus: fm.magicBonus != null ? Number(fm.magicBonus) : undefined,
-      damageDice: fm.damageDice ? String(fm.damageDice) : undefined,
-      damageType: fm.damageType ? String(fm.damageType) : undefined,
+      damageDice: asOptionalString(fm.damageDice),
+      damageType: asOptionalString(fm.damageType),
       weaponAbility: asAbility(fm.weaponAbility),
       rangeNormalFt: fm.rangeNormalFt != null ? Number(fm.rangeNormalFt) : undefined,
       rangeLongFt: fm.rangeLongFt != null ? Number(fm.rangeLongFt) : undefined,
@@ -222,7 +226,7 @@ export async function loadVaultItems(
       strMinimum: fm.strMinimum != null ? Number(fm.strMinimum) : undefined,
       maxCharges: fm.maxCharges != null ? Number(fm.maxCharges) : undefined,
       chargeRecharge: asRestType(fm.chargeRecharge),
-      description: body || String(fm.description ?? ''),
+      description: body || asOptionalString(fm.description) || '',
       source: 'Vault',
       sourcePath: file.path,
     });

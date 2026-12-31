@@ -7,7 +7,8 @@ export default class AtlasEncounterPlugin extends Plugin {
 
   async onload(): Promise<void> {
     this.atlas = new EncounterAtlasBridge(this, {
-      onAddTokenToEncounter: async (token) => {
+      onAddTokenToEncounter: (token) => {
+        void (async () => {
         const view = await this.activateView();
         if (!view) return;
         const cellPx = Math.max(1, this.atlas.cellSizePx());
@@ -31,19 +32,20 @@ export default class AtlasEncounterPlugin extends Plugin {
           concentration: false,
           status: 'active',
         });
+        })();
       },
     });
     this.atlas.start();
 
     this.registerView(VIEW_TYPE_ENCOUNTER, (leaf: WorkspaceLeaf) => new EncounterView(leaf, this.atlas));
 
-    this.addRibbonIcon('swords', 'Open 5e Encounter & AoE', () => {
+    this.addRibbonIcon('swords', 'Open 5e encounter & AoE', () => {
       void this.activateView();
     });
 
     this.addCommand({
       id: 'open-encounter-pane',
-      name: 'Open 5e Encounter & AoE pane',
+      name: 'Open 5e encounter & AoE pane',
       callback: () => void this.activateView(),
     });
   }
