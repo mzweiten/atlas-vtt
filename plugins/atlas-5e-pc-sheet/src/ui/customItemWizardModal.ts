@@ -53,7 +53,7 @@ export class CustomItemWizardModal extends Modal {
 
   constructor(
     app: App,
-    private readonly settings: PluginSettings,
+    settings: PluginSettings,
     private readonly onCreated?: (file: TFile | null, item: ItemEntry) => void
   ) {
     super(app);
