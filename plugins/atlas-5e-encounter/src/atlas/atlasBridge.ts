@@ -49,7 +49,7 @@ export class EncounterAtlasBridge {
       on(name: string, cb: (...args: unknown[]) => void): EventRef;
     };
     const r1 = ws.on('atlas-vtt:api-ready', (api: unknown) => {
-      if (api && typeof api === 'object') this.attach(api as PublicAtlasApi);
+      if (api && typeof api === 'object') this.attach(api);
     });
     const r2 = ws.on('atlas-vtt:api-unload', () => this.detach());
     this.refs.push(r1, r2);
