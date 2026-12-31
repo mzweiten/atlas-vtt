@@ -7,7 +7,8 @@ export default class AtlasEncounterPlugin extends Plugin {
 
   async onload(): Promise<void> {
     this.atlas = new EncounterAtlasBridge(this, {
-      onAddTokenToEncounter: async (token) => {
+      onAddTokenToEncounter: (token) => {
+        void (async () => {
         const view = await this.activateView();
         if (!view) return;
         const cellPx = Math.max(1, this.atlas.cellSizePx());
@@ -31,6 +32,7 @@ export default class AtlasEncounterPlugin extends Plugin {
           concentration: false,
           status: 'active',
         });
+        })();
       },
     });
     this.atlas.start();
