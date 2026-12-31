@@ -107,15 +107,18 @@ jobs:
             const fs = require("node:fs");
             const path = require("node:path");
             const stripAnsi = (s) => s.replace(/\x1B\[[0-9;]*[A-Za-z]/g, "");
+            const dir = "ci-logs";
             const out = [`# Error summary: ${{ matrix.plugin }}`, ""];
             for (const f of ["install.log", "typecheck.log", "test.log", "build.log"]) {
-              const p = path.join("ci-logs", f);
+              const p = path.join(dir, f);
               if (!fs.existsSync(p)) continue;
               const lines = stripAnsi(fs.readFileSync(p, "utf8"))
                 .split(/\r?\n/)
                 .filter((l) => /error|fail|warning|TS\d+|AssertionError|Cannot find/i.test(l))
                 .slice(0, 80);
-              if (lines.length) out.push(`## ${f}`, ...lines, "");
+              if (lines.length) {
+                out.push(`## ${f}`, ...lines, "");
+              }
             }
             const text = out.join("\n").trim() + "\n";
             fs.writeFileSync("ci-logs/gemini-error-summary.txt", text, "utf8");

@@ -139,9 +139,8 @@ export class CustomItemWizardModal extends Modal {
       type: 'text',
       placeholder: 'Search templates...',
       value: this.searchQuery,
-      cls: 'a5e-input',
+      cls: 'a5e-input a5e-flex-1',
     });
-    search.style.flex = '1';
     search.oninput = () => {
       this.searchQuery = search.value;
       renderList();
@@ -174,11 +173,9 @@ export class CustomItemWizardModal extends Modal {
       this.render();
     };
 
-    const listEl = container.createDiv({ cls: 'a5e-section' });
-    listEl.style.maxHeight = '320px';
-    listEl.style.overflowY = 'auto';
+    const listEl = container.createDiv({ cls: 'a5e-section a5e-wizard-list' });
 
-    const renderList = () => {
+    const renderList = (): void => {
       listEl.empty();
       const q = this.searchQuery.trim().toLowerCase();
       const filtered = this.templates.filter((t) => {
@@ -197,9 +194,7 @@ export class CustomItemWizardModal extends Modal {
       }
 
       for (const tpl of filtered.slice(0, 120)) {
-        const row = listEl.createDiv({ cls: 'a5e-mini-row' });
-        row.style.cursor = 'pointer';
-        row.style.padding = '6px 4px';
+        const row = listEl.createDiv({ cls: 'a5e-mini-row a5e-wizard-row' });
         const info = row.createDiv();
         info.createSpan({ text: tpl.name, cls: 'a5e-bold' });
         info.createSpan({
@@ -228,21 +223,18 @@ export class CustomItemWizardModal extends Modal {
       });
     }
 
-    const addField = (label: string, build: (wrap: HTMLElement) => void) => {
-      const row = container.createDiv({ cls: 'a5e-field-row' });
-      row.style.marginTop = '8px';
+    const addField = (label: string, build: (wrap: HTMLElement) => void): void => {
+      const row = container.createDiv({ cls: 'a5e-field-row a5e-mt-sm' });
       row.createDiv({ text: label, cls: 'a5e-label' });
       build(row);
     };
 
     addField('Item Name', (row) => {
-      const input = row.createEl('input', { type: 'text', value: this.draft.name, cls: 'a5e-input' });
-      input.style.width = '100%';
+      const input = row.createEl('input', { type: 'text', value: this.draft.name, cls: 'a5e-input a5e-w-full' });
       input.oninput = () => (this.draft.name = input.value);
     });
 
-    const catRarityRow = container.createDiv({ cls: 'a5e-inline-controls' });
-    catRarityRow.style.marginTop = '8px';
+    const catRarityRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
     const catWrap = catRarityRow.createDiv();
     catWrap.createDiv({ text: 'Category', cls: 'a5e-label' });
