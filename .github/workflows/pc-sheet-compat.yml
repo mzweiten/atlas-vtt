@@ -6,11 +6,12 @@ on:
     branches:
       - main
       - beta
+      - testing
       - 'plugin/**'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pc-sheet-compat-${{ github.event.pull_request.number || github.ref }}
@@ -52,8 +53,8 @@ jobs:
           grep -qE "roll\s*[:(]" src/app/api/atlasApi.ts
           echo "✅ Public Atlas API hooks verified."
 
-  build-and-test-plugins:
-    name: Build & Test (${{ matrix.plugin }})
+  test-and-build-plugins:
+    name: Test & Build (${{ matrix.plugin }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -107,18 +108,15 @@ jobs:
             const fs = require("node:fs");
             const path = require("node:path");
             const stripAnsi = (s) => s.replace(/\x1B\[[0-9;]*[A-Za-z]/g, "");
-            const dir = "ci-logs";
             const out = [`# Error summary: ${{ matrix.plugin }}`, ""];
             for (const f of ["install.log", "typecheck.log", "test.log", "build.log"]) {
-              const p = path.join(dir, f);
+              const p = path.join("ci-logs", f);
               if (!fs.existsSync(p)) continue;
               const lines = stripAnsi(fs.readFileSync(p, "utf8"))
                 .split(/\r?\n/)
                 .filter((l) => /error|fail|warning|TS\d+|AssertionError|Cannot find/i.test(l))
                 .slice(0, 80);
-              if (lines.length) {
-                out.push(`## ${f}`, ...lines, "");
-              }
+              if (lines.length) out.push(`## ${f}`, ...lines, "");
             }
             const text = out.join("\n").trim() + "\n";
             fs.writeFileSync("ci-logs/gemini-error-summary.txt", text, "utf8");
@@ -136,6 +134,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Package plugin zip
+        if: success()
+        run: |
+          mkdir -p ../../release-assets
+          (cd dist && zip -r "../../../release-assets/${{ matrix.plugin }}.zip" main.js manifest.json styles.css)
+
       - name: Upload ready-to-drop Obsidian plugin artifact
         if: success()
         uses: actions/upload-artifact@v4
@@ -145,5 +149,34 @@ jobs:
             plugins/${{ matrix.plugin }}/dist/main.js
             plugins/${{ matrix.plugin }}/dist/manifest.json
             plugins/${{ matrix.plugin }}/dist/styles.css
+            release-assets/${{ matrix.plugin }}.zip
           if-no-files-found: error
           retention-days: 30
+
+  publish-plugins-on-main:
+    name: Publish Plugin Release (main)
+    needs: [check-upstream-compat, test-and-build-plugins]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download built plugin artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded-plugins
+
+      - name: Collect zip bundles only (no Atlas core)
+        run: |
+          mkdir -p release-zips
+          find downloaded-plugins -name '*.zip' -exec cp {} release-zips/ \;
+          ls -lh release-zips/
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="companion-plugins-latest"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" release-zips/*.zip \
+            --title "Atlas 5e Companion Plugins (latest main)" \
+            --notes "Automated build from main commit ${{ github.sha }} after compatibility and plugin tests passed. Contains only the 3 standalone Obsidian plugins (atlas-5e-pc-sheet, atlas-5e-encounter, atlas-5e-action-wheel)."
