@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('obsidian', () => ({
+  normalizePath: (p: string) => p.replace(/\\/g, '/').replace(/\/+/g, '/'),
+}));
 import { SRD_2014_ITEMS } from '../src/data/srdItems';
 import {
   buildItemMarkdown,

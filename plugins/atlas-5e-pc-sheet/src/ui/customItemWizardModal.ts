@@ -266,8 +266,7 @@ export class CustomItemWizardModal extends Modal {
     });
     bonusInput.onchange = () => (this.draft.magicBonus = Number(bonusInput.value) || 0);
 
-    const econRow = container.createDiv({ cls: 'a5e-inline-controls' });
-    econRow.style.marginTop = '8px';
+    const econRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
     const costWrap = econRow.createDiv();
     costWrap.createDiv({ text: 'Cost', cls: 'a5e-label' });
@@ -295,8 +294,7 @@ export class CustomItemWizardModal extends Modal {
     attLabel.createSpan({ text: 'Requires Attunement' });
 
     if (this.draft.category === 'weapon' || this.draft.category === 'magic-item') {
-      const weapRow = container.createDiv({ cls: 'a5e-inline-controls' });
-      weapRow.style.marginTop = '8px';
+      const weapRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
       const diceWrap = weapRow.createDiv();
       diceWrap.createDiv({ text: 'Damage Dice', cls: 'a5e-label' });
@@ -353,8 +351,7 @@ export class CustomItemWizardModal extends Modal {
     }
 
     if (this.draft.category === 'armor' || this.draft.category === 'shield') {
-      const acRow = container.createDiv({ cls: 'a5e-inline-controls' });
-      acRow.style.marginTop = '8px';
+      const acRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
       const baseWrap = acRow.createDiv();
       baseWrap.createDiv({ text: 'Base AC / Shield Bonus', cls: 'a5e-label' });
@@ -378,8 +375,7 @@ export class CustomItemWizardModal extends Modal {
       stealthLbl.createSpan({ text: 'Stealth Disadv.' });
     }
 
-    const chgRow = container.createDiv({ cls: 'a5e-inline-controls' });
-    chgRow.style.marginTop = '8px';
+    const chgRow = container.createDiv({ cls: 'a5e-inline-controls a5e-mt-sm' });
 
     const maxChgWrap = chgRow.createDiv();
     maxChgWrap.createDiv({ text: 'Charges / Uses (0 = passive)', cls: 'a5e-label' });
@@ -400,10 +396,9 @@ export class CustomItemWizardModal extends Modal {
     rechSel.onchange = () => (this.draft.chargeRecharge = rechSel.value as RestType);
 
     addField('Description / Effects', (row) => {
-      const area = row.createEl('textarea', { cls: 'a5e-input' });
+      const area = row.createEl('textarea', { cls: 'a5e-input a5e-w-full' });
       area.value = this.draft.description;
       area.rows = 5;
-      area.style.width = '100%';
       area.oninput = () => (this.draft.description = area.value);
     });
   }
@@ -437,15 +432,13 @@ export class CustomItemWizardModal extends Modal {
       card.createEl('p', { cls: 'a5e-small', text: this.draft.description });
     }
 
-    const vaultRow = container.createEl('label', { cls: 'a5e-inline-controls' });
-    vaultRow.style.marginTop = '12px';
+    const vaultRow = container.createEl('label', { cls: 'a5e-inline-controls a5e-mt-md' });
     const vaultChk = vaultRow.createEl('input', { type: 'checkbox' });
     vaultChk.checked = this.saveToVault;
     vaultChk.onchange = () => (this.saveToVault = vaultChk.checked);
     vaultRow.createSpan({ text: `Save as reusable template in ${this.itemsFolder}/` });
 
-    const pcWrap = container.createDiv();
-    pcWrap.style.marginTop = '10px';
+    const pcWrap = container.createDiv({ cls: 'a5e-mt-md' });
     pcWrap.createDiv({ text: 'Also add to PC sheet (optional)', cls: 'a5e-label' });
     const pcSel = pcWrap.createEl('select', { cls: 'a5e-select' });
     pcSel.createEl('option', { value: '', text: '— Do not add to a PC —' });
