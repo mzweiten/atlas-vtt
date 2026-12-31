@@ -176,7 +176,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="companion-plugins-latest"
-          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release delete "$TAG" --repo "${{ github.repository }}" --yes --cleanup-tag || true
           gh release create "$TAG" release-zips/*.zip \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
             --title "Atlas 5e Companion Plugins (latest main)" \
             --notes "Automated build from main commit ${{ github.sha }} after compatibility and plugin tests passed. Contains only the 3 standalone Obsidian plugins (atlas-5e-pc-sheet, atlas-5e-encounter, atlas-5e-action-wheel)."
