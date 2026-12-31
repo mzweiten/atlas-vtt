@@ -51,7 +51,7 @@ export function readPcFromFrontmatter(fm: Record<string, unknown> | undefined, f
 }
 
 export async function readPcNote(app: App, file: TFile): Promise<PcSheetData> {
-  const fm = app.metadataCache.getFileCache(file)?.frontmatter as Record<string, unknown> | undefined;
+  const fm = app.metadataCache.getFileCache(file)?.frontmatter;
   return readPcFromFrontmatter(fm, file.basename);
 }
 
