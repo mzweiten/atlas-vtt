@@ -51,7 +51,7 @@ export class FullPcSheetModal extends Modal {
 
   onClose(): void {
     if (this.saveTimer) {
-      clearTimeout(this.saveTimer);
+      window.clearTimeout(this.saveTimer);
       this.saveTimer = null;
       void writePcNote(this.app, this.file, this.sheet);
     }
@@ -67,8 +67,8 @@ export class FullPcSheetModal extends Modal {
     }
     this.sheet = updated;
     this.onSaved(updated);
-    if (this.saveTimer) clearTimeout(this.saveTimer);
-    this.saveTimer = setTimeout(() => {
+    if (this.saveTimer) window.clearTimeout(this.saveTimer);
+    this.saveTimer = window.setTimeout(() => {
       this.saveTimer = null;
       void writePcNote(this.app, this.file, this.sheet);
     }, 150);
@@ -89,11 +89,11 @@ export class FullPcSheetModal extends Modal {
     });
 
     const headerActions = header.createDiv({ cls: 'a5e-inline-controls' });
-    const lvlBtn = headerActions.createEl('button', { text: 'Level Up', cls: 'a5e-btn-sm mod-cta' });
+    const lvlBtn = headerActions.createEl('button', { text: 'Level up', cls: 'a5e-btn-sm mod-cta' });
     lvlBtn.onclick = () => new LevelUpModal(this.app, this.sheet, this.settings, (updated) => this.commit(updated, false)).open();
-    const srBtn = headerActions.createEl('button', { text: 'Short Rest', cls: 'a5e-btn-sm' });
+    const srBtn = headerActions.createEl('button', { text: 'Short rest', cls: 'a5e-btn-sm' });
     srBtn.onclick = () => new RestModal(this.app, 'short', this.sheet, (outcome) => this.commit(outcome.sheet)).open();
-    const lrBtn = headerActions.createEl('button', { text: 'Long Rest', cls: 'a5e-btn-sm mod-cta' });
+    const lrBtn = headerActions.createEl('button', { text: 'Long rest', cls: 'a5e-btn-sm mod-cta' });
     lrBtn.onclick = () => new RestModal(this.app, 'long', this.sheet, (outcome) => this.commit(outcome.sheet)).open();
 
     // Tabs
@@ -130,7 +130,7 @@ export class FullPcSheetModal extends Modal {
     this.addTextField(idGrid, 'Species / Race', this.sheet.species ?? '', (v) => this.commit({ ...this.sheet, species: v }));
     this.addTextField(idGrid, 'Background', this.sheet.background ?? '', (v) => this.commit({ ...this.sheet, background: v }));
     const modeWrap = idGrid.createDiv({ cls: 'a5e-field' });
-    modeWrap.createDiv({ text: 'Leveling Mode', cls: 'a5e-label' });
+    modeWrap.createDiv({ text: 'Leveling mode', cls: 'a5e-label' });
     const modeSel = modeWrap.createEl('select', { cls: 'a5e-select' });
     for (const m of ['milestone', 'xp'] as const) {
       const o = modeSel.createEl('option', { value: m, text: m === 'xp' ? 'Experience Points (XP)' : 'Milestone' });
@@ -148,11 +148,11 @@ export class FullPcSheetModal extends Modal {
     this.addNumStat(combat, 'Init Bonus', this.sheet.initiativeBonus, (v) => this.commit({ ...this.sheet, initiativeBonus: v }));
     this.addTextField(combat, 'Speed', this.sheet.speed, (v) => this.commit({ ...this.sheet, speed: v }));
     const passEl = combat.createDiv({ cls: 'a5e-stat-box' });
-    passEl.createDiv({ text: 'Passive Perc', cls: 'a5e-label' });
+    passEl.createDiv({ text: 'Passive perc', cls: 'a5e-label' });
     passEl.createDiv({ text: String(passivePerception(this.sheet)), cls: 'a5e-stat-val' });
 
     // Classes & Multiclassing
-    el.createEl('h3', { text: 'Classes & Multiclassing' });
+    el.createEl('h3', { text: 'Classes & multiclassing' });
     const classOptions = loadAllClasses(this.app, this.settings);
     const classList = el.createDiv({ cls: 'a5e-class-list' });
     this.sheet.classes.forEach((cls, idx) => {
@@ -195,14 +195,14 @@ export class FullPcSheetModal extends Modal {
       }
     });
 
-    const addClassBtn = el.createEl('button', { text: '+ Add Multiclass', cls: 'a5e-btn-sm' });
+    const addClassBtn = el.createEl('button', { text: '+ Add multiclass', cls: 'a5e-btn-sm' });
     addClassBtn.onclick = () => {
       const nextClasses = [...this.sheet.classes, { id: 'rogue', name: 'Rogue', subclass: '', level: 1, hitDie: 8 as const }];
       this.commit({ ...this.sheet, classes: nextClasses }, true);
     };
 
     // Ability Scores & Saving Throws
-    el.createEl('h3', { text: 'Abilities & Saving Throws' });
+    el.createEl('h3', { text: 'Abilities & saving throws' });
     const abGrid = el.createDiv({ cls: 'a5e-ability-grid' });
     for (const key of ABILITY_KEYS) {
       const score = this.sheet.abilities[key];
@@ -264,7 +264,7 @@ export class FullPcSheetModal extends Modal {
     const atkBtn = stats.createEl('button', { text: `Spell Atk: ${atk !== null ? formatSigned(atk) : '—'}`, cls: 'a5e-roll-chip' });
     if (atk !== null) atkBtn.onclick = () => this.onRoll(`1d20${formatSigned(atk)}`, 'Spell Attack');
 
-    const addBtn = bar.createEl('button', { text: '+ Add Spell', cls: 'mod-cta a5e-btn-sm' });
+    const addBtn = bar.createEl('button', { text: '+ Add spell', cls: 'mod-cta a5e-btn-sm' });
     addBtn.onclick = async () => {
       const catalog = await loadAllSpells(this.app, this.settings);
       const existing = new Set(this.sheet.spells.map((s) => s.id));
@@ -277,7 +277,7 @@ export class FullPcSheetModal extends Modal {
     // Spell Slot Trackers
     const slotLevels = Object.keys(this.sheet.spellSlots).sort((a, b) => Number(a) - Number(b));
     if (slotLevels.length > 0 || this.sheet.pactSlots.max > 0) {
-      el.createEl('h3', { text: 'Spell Slots' });
+      el.createEl('h3', { text: 'Spell slots' });
       const slotGrid = el.createDiv({ cls: 'a5e-slot-grid' });
       for (const lvl of slotLevels) {
         const tracker = this.sheet.spellSlots[lvl];
@@ -308,7 +308,7 @@ export class FullPcSheetModal extends Modal {
     }
 
     if (byLevel.size === 0) {
-      el.createEl('p', { cls: 'a5e-muted', text: 'No spells added yet. Click "+ Add Spell" to pick from SRD 5.1 or your Vault homebrew folder.' });
+      el.createEl('p', { cls: 'a5e-muted', text: 'No spells added yet. Click "+ add spell" to pick from SRD 5.1 or your Vault homebrew folder.' });
       return;
     }
 
@@ -389,12 +389,12 @@ export class FullPcSheetModal extends Modal {
 
   private renderFeatures(el: HTMLElement): void {
     const bar = el.createDiv({ cls: 'a5e-spell-header' });
-    const syncBtn = bar.createEl('button', { text: 'Sync Class Features', cls: 'a5e-btn-sm' });
+    const syncBtn = bar.createEl('button', { text: 'Sync class features', cls: 'a5e-btn-sm' });
     syncBtn.onclick = () => {
       this.commit(syncClassFeatures(this.sheet));
       new Notice('Synced SRD 5.1 class features.');
     };
-    const addBtn = bar.createEl('button', { text: '+ Add Feat / Feature', cls: 'mod-cta a5e-btn-sm' });
+    const addBtn = bar.createEl('button', { text: '+ Add feat / feature', cls: 'mod-cta a5e-btn-sm' });
     addBtn.onclick = async () => {
       const catalog = await loadAllFeatsAndFeatures(this.app, this.settings);
       new FeaturePickerModal(this.app, catalog, (feat) => {
@@ -477,7 +477,7 @@ export class FullPcSheetModal extends Modal {
     }
 
     // Death Saves
-    el.createEl('h3', { text: 'Death Saves' });
+    el.createEl('h3', { text: 'Death saves' });
     const ds = el.createDiv({ cls: 'a5e-slot-grid' });
     this.renderSlotRow(ds, 'Successes', 3, 3 - this.sheet.deathSaves.successes, (used) =>
       this.commit({ ...this.sheet, deathSaves: { ...this.sheet.deathSaves, successes: Math.max(0, Math.min(3, 3 - used)) } })

@@ -44,7 +44,7 @@ export class PcSheetSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName('Homebrew feats folder')
-      .setDesc('Markdown notes in this folder appear in the Feat & Feature picker.')
+      .setDesc('Markdown notes in this folder appear in the feat & feature picker.')
       .addText((t) =>
         t
           .setPlaceholder('5e/Feats')

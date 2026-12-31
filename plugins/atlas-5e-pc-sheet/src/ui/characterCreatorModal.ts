@@ -66,7 +66,7 @@ export class CharacterCreatorModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
 
-    contentEl.createEl('h2', { text: 'Character Creation Wizard (5e 2014)' });
+    contentEl.createEl('h2', { text: 'Character creation wizard (5e 2014)' });
 
     const steps = ['1. Race & Concept', '2. Class', '3. Ability Scores', '4. Background & Feat', '5. Gear & Review'];
     const tabBar = contentEl.createDiv({ cls: 'a5e-tabs' });
@@ -103,7 +103,7 @@ export class CharacterCreatorModal extends Modal {
         this.render();
       };
     } else {
-      const create = footer.createEl('button', { text: 'Create PC Note', cls: 'mod-cta' });
+      const create = footer.createEl('button', { text: 'Create PC note', cls: 'mod-cta' });
       create.onclick = () => void this.finalize();
     }
   }
@@ -115,7 +115,7 @@ export class CharacterCreatorModal extends Modal {
     this.textInput(grid, 'Alignment', this.draft.alignment, 'Neutral Good', (v) => (this.draft.alignment = v));
 
     const lvlWrap = grid.createDiv({ cls: 'a5e-field' });
-    lvlWrap.createDiv({ text: 'Leveling Mode', cls: 'a5e-label' });
+    lvlWrap.createDiv({ text: 'Leveling mode', cls: 'a5e-label' });
     const lvlSel = lvlWrap.createEl('select', { cls: 'a5e-select' });
     for (const m of ['milestone', 'xp'] as const) {
       const o = lvlSel.createEl('option', { value: m, text: m === 'xp' ? 'Experience Points (XP)' : 'Milestone' });
@@ -125,7 +125,7 @@ export class CharacterCreatorModal extends Modal {
       this.draft.levelingMode = lvlSel.value as 'milestone' | 'xp';
     };
 
-    el.createEl('h3', { text: 'Race / Lineage' });
+    el.createEl('h3', { text: 'Race / lineage' });
     const rRow = el.createDiv({ cls: 'a5e-inline-controls' });
     const rSel = rRow.createEl('select', { cls: 'a5e-select' });
     for (const r of SRD_2014_RACES) {
@@ -139,7 +139,7 @@ export class CharacterCreatorModal extends Modal {
       this.render();
     };
 
-    const newRaceBtn = rRow.createEl('button', { text: 'New Race Note', cls: 'a5e-btn-sm' });
+    const newRaceBtn = rRow.createEl('button', { text: 'New race note', cls: 'a5e-btn-sm' });
     newRaceBtn.onclick = async () => {
       const folder = normalizePath('5e/Races');
       if (!this.app.vault.getAbstractFileByPath(folder)) await this.app.vault.createFolder(folder);
@@ -164,7 +164,7 @@ export class CharacterCreatorModal extends Modal {
       this.draft.useFlexibleAsi = cb.checked;
       this.render();
     };
-    flexRow.createSpan({ text: "Use flexible Tasha's-style +2 / +1 ability bonuses", cls: 'a5e-small' });
+    flexRow.createSpan({ text: "Use flexible tasha's-style +2 / +1 ability bonuses", cls: 'a5e-small' });
 
     if (this.draft.useFlexibleAsi || race.id === 'custom-lineage' || race.id === 'human-variant') {
       const bRow = el.createDiv({ cls: 'a5e-inline-controls' });
@@ -222,7 +222,7 @@ export class CharacterCreatorModal extends Modal {
       };
     }
 
-    el.createEl('h4', { text: 'Additional Skill Proficiencies' });
+    el.createEl('h4', { text: 'Additional skill proficiencies' });
     const skGrid = el.createDiv({ cls: 'a5e-inline-controls' });
     for (const sk of SKILLS_5E_2014) {
       const active = this.draft.selectedSkills.includes(sk.key);
@@ -353,7 +353,7 @@ export class CharacterCreatorModal extends Modal {
     const cls = SRD_2014_CLASSES.find((c) => c.id === this.draft.classId)!;
     const eqRow = el.createDiv({ cls: 'a5e-inline-controls' });
     const pBtn = eqRow.createEl('button', {
-      text: 'Starting Equipment Pack',
+      text: 'Starting equipment pack',
       cls: this.draft.equipmentMode === 'pack' ? 'a5e-btn-sm mod-cta' : 'a5e-btn-sm',
     });
     pBtn.onclick = () => {

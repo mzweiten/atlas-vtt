@@ -34,7 +34,7 @@ export class CompactPcView extends ItemView {
   }
 
   getDisplayText(): string {
-    return '5e PC Sheet';
+    return '5e PC sheet';
   }
 
   getIcon(): string {
@@ -86,7 +86,7 @@ export class CompactPcView extends ItemView {
       if (target) await this.loadFile(target);
     };
 
-    const newBtn = top.createEl('button', { text: '+', cls: 'a5e-btn-sm', title: 'New 5e PC (Character Creation Wizard)' });
+    const newBtn = top.createEl('button', { text: '+', cls: 'a5e-btn-sm', title: 'New 5e PC (character creation wizard)' });
     newBtn.onclick = () => {
       new CharacterCreatorModal(this.app, this.getSettings(), (file) => {
         void (async () => {
@@ -161,7 +161,7 @@ export class CompactPcView extends ItemView {
     if (slotLevels.length > 0 || s.pactSlots.max > 0) {
       const spBox = container.createDiv({ cls: 'a5e-section' });
       const spHead = spBox.createDiv({ cls: 'a5e-section-head' });
-      spHead.createSpan({ text: 'Spell Slots', cls: 'a5e-label' });
+      spHead.createSpan({ text: 'Spell slots', cls: 'a5e-label' });
       const dc = spellSaveDc(s);
       const atk = spellAttackBonus(s);
       if (dc !== null && atk !== null) {
@@ -189,7 +189,7 @@ export class CompactPcView extends ItemView {
     const tracked = s.features.filter((f) => f.maxUses > 0);
     if (tracked.length > 0) {
       const fBox = container.createDiv({ cls: 'a5e-section' });
-      fBox.createDiv({ text: 'Tracked Features', cls: 'a5e-label' });
+      fBox.createDiv({ text: 'Tracked features', cls: 'a5e-label' });
       for (const feat of tracked.slice(0, 6)) {
         const row = fBox.createDiv({ cls: 'a5e-mini-row' });
         row.createSpan({ text: feat.name, cls: 'a5e-small' });
@@ -208,14 +208,14 @@ export class CompactPcView extends ItemView {
 
     // Footer Actions
     const actions = container.createDiv({ cls: 'a5e-pane-actions' });
-    const sr = actions.createEl('button', { text: 'Short Rest', cls: 'a5e-btn-sm' });
+    const sr = actions.createEl('button', { text: 'Short rest', cls: 'a5e-btn-sm' });
     sr.onclick = () => new RestModal(this.app, 'short', s, (out) => void this.updateSheet(out.sheet)).open();
-    const lr = actions.createEl('button', { text: 'Long Rest', cls: 'a5e-btn-sm' });
+    const lr = actions.createEl('button', { text: 'Long rest', cls: 'a5e-btn-sm' });
     lr.onclick = () => new RestModal(this.app, 'long', s, (out) => void this.updateSheet(out.sheet)).open();
 
-    const lvlUp = container.createEl('button', { text: 'Level Up', cls: 'a5e-btn-full a5e-btn-sm' });
+    const lvlUp = container.createEl('button', { text: 'Level up', cls: 'a5e-btn-full a5e-btn-sm' });
     lvlUp.onclick = () => new LevelUpModal(this.app, s, this.getSettings(), (updated) => void this.updateSheet(updated)).open();
-    const expand = container.createEl('button', { text: 'Expand Full Sheet', cls: 'mod-cta a5e-btn-full' });
+    const expand = container.createEl('button', { text: 'Expand full sheet', cls: 'mod-cta a5e-btn-full' });
     expand.onclick = () => this.openFullModal();
   }
 

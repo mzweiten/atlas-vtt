@@ -137,7 +137,7 @@ export class EncounterView extends ItemView {
   private renderCombat(el: HTMLElement): void {
     const top = el.createDiv({ cls: 'a5e-inline-controls' });
     top.createSpan({ text: `Round ${this.round}`, cls: 'a5e-bold' });
-    const nextBtn = top.createEl('button', { text: 'Next Turn ▶', cls: 'a5e-btn-sm mod-cta' });
+    const nextBtn = top.createEl('button', { text: 'Next turn ▶', cls: 'a5e-btn-sm mod-cta' });
     nextBtn.onclick = () => {
       const res = advanceTurn(this.combatants, this.activeIndex, this.round);
       this.combatants = res.combatants;
@@ -149,10 +149,10 @@ export class EncounterView extends ItemView {
       this.render();
     };
 
-    const syncBtn = top.createEl('button', { text: 'Pull PCs from Vault', cls: 'a5e-btn-sm' });
+    const syncBtn = top.createEl('button', { text: 'Pull PCs from vault', cls: 'a5e-btn-sm' });
     syncBtn.onclick = () => this.pullVaultPcs();
 
-    const endBtn = top.createEl('button', { text: 'End Combat & Award XP', cls: 'a5e-btn-sm' });
+    const endBtn = top.createEl('button', { text: 'End combat & award XP', cls: 'a5e-btn-sm' });
     endBtn.onclick = () => void this.endCombatAndAwardXp();
 
     const active = this.combatants[this.activeIndex];
@@ -167,7 +167,7 @@ export class EncounterView extends ItemView {
     if (this.combatants.length === 0) {
       el.createEl('p', {
         cls: 'a5e-muted a5e-small',
-        text: 'No combatants yet. Pull PCs from your vault, right-click tokens in Atlas VTT ("Add to 5e Encounter"), or send enemies from the Balancer tab.',
+        text: 'No combatants yet. Pull PCs from your vault, right-click tokens in Atlas VTT ("add to 5e encounter"), or send enemies from the balancer tab.',
       });
       return;
     }
@@ -191,7 +191,7 @@ export class EncounterView extends ItemView {
       left.createSpan({ text: c.isLairEntry ? 'LAIR' : c.side.toUpperCase(), cls: 'a5e-tag' });
       if (c.elevationFt !== 0) left.createSpan({ text: `${c.elevationFt} ft`, cls: 'a5e-tag a5e-tag-accent' });
       if (c.status === 'defeated') left.createSpan({ text: 'Defeated', cls: 'a5e-tag' });
-      if (c.status === 'removed_no_reward') left.createSpan({ text: 'Removed (No XP/Loot)', cls: 'a5e-tag' });
+      if (c.status === 'removed_no_reward') left.createSpan({ text: 'Removed (no XP/loot)', cls: 'a5e-tag' });
 
       if (!c.isLairEntry) {
         const right = row.createDiv({ cls: 'a5e-inline-controls' });
@@ -258,7 +258,7 @@ export class EncounterView extends ItemView {
           defeat.onclick = () => this.setStatus(c.id, 'defeated');
 
           const removeNoReward = condRow.createEl('button', {
-            text: 'Remove (No Loot/XP)',
+            text: 'Remove (no loot/XP)',
             cls: 'a5e-btn-xs',
             title: 'Remove enemy from combat without awarding XP or loot',
           });
@@ -270,7 +270,7 @@ export class EncounterView extends ItemView {
 
   private renderBalancer(el: HTMLElement): void {
     const pWrap = el.createDiv({ cls: 'a5e-field' });
-    pWrap.createDiv({ text: 'Party Levels (comma-separated, e.g. 6, 6, 6, 7)', cls: 'a5e-label' });
+    pWrap.createDiv({ text: 'Party levels (comma-separated, e.g. 6, 6, 6, 7)', cls: 'a5e-label' });
     const pInput = pWrap.createEl('input', { type: 'text', value: this.partyLevelsText, cls: 'a5e-input' });
     pInput.onchange = () => {
       this.partyLevelsText = pInput.value;
@@ -283,7 +283,7 @@ export class EncounterView extends ItemView {
       .filter((n) => Number.isFinite(n) && n >= 1);
 
     // Enemy roster rows
-    el.createEl('h4', { text: 'Encounter Enemies' });
+    el.createEl('h4', { text: 'Encounter enemies' });
     for (let i = 0; i < this.roster.length; i++) {
       const r = this.roster[i];
       const row = el.createDiv({ cls: 'a5e-roster-row' });
@@ -314,12 +314,12 @@ export class EncounterView extends ItemView {
     }
 
     const addRow = el.createDiv({ cls: 'a5e-inline-controls' });
-    const addEnemy = addRow.createEl('button', { text: '+ Add Enemy', cls: 'a5e-btn-sm' });
+    const addEnemy = addRow.createEl('button', { text: '+ Add enemy', cls: 'a5e-btn-sm' });
     addEnemy.onclick = () => {
       this.roster.push({ id: `r-${Date.now()}`, name: 'Orc', cr: '1/2', count: 2, ac: 13, maxHp: 15 });
       this.render();
     };
-    const pushBtn = addRow.createEl('button', { text: 'Send to Combat', cls: 'a5e-btn-sm mod-cta' });
+    const pushBtn = addRow.createEl('button', { text: 'Send to combat', cls: 'a5e-btn-sm mod-cta' });
     pushBtn.onclick = () => {
       let added = 0;
       for (const r of this.roster) {
@@ -372,13 +372,13 @@ export class EncounterView extends ItemView {
 
     // Loot generator
     const lootBtns = el.createDiv({ cls: 'a5e-inline-controls' });
-    const indBtn = lootBtns.createEl('button', { text: 'Roll Individual Loot', cls: 'a5e-btn-sm' });
+    const indBtn = lootBtns.createEl('button', { text: 'Roll individual loot', cls: 'a5e-btn-sm' });
     indBtn.onclick = () => {
       const enemies = this.roster.flatMap((r) => Array.from({ length: r.count }, () => ({ cr: r.cr })));
       this.lastLoot = rollTreasure(enemies, 'individual');
       this.render();
     };
-    const hoardBtn = lootBtns.createEl('button', { text: 'Roll Hoard Loot', cls: 'a5e-btn-sm' });
+    const hoardBtn = lootBtns.createEl('button', { text: 'Roll hoard loot', cls: 'a5e-btn-sm' });
     hoardBtn.onclick = () => {
       const enemies = this.roster.flatMap((r) => Array.from({ length: r.count }, () => ({ cr: r.cr })));
       this.lastLoot = rollTreasure(enemies, 'hoard');
@@ -406,51 +406,59 @@ export class EncounterView extends ItemView {
     }
 
     // Side-view SVG cross-section (-10 ft to +100 ft)
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 360 170');
-    svg.classList.add('a5e-elev-svg');
+    const svg = el.createSvg('svg', {
+      cls: 'a5e-elev-svg',
+      attr: { viewBox: '0 0 360 170' },
+    });
 
     const groundY = 140;
     const scaleY = 1.1; // 1 px ≈ 0.9 ft -> 100 ft at y=30
-    const ground = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    ground.setAttribute('x1', '0');
-    ground.setAttribute('y1', String(groundY));
-    ground.setAttribute('x2', '360');
-    ground.setAttribute('y2', String(groundY));
-    ground.setAttribute('stroke', 'var(--text-muted)');
-    ground.setAttribute('stroke-dasharray', '4 3');
-    svg.appendChild(ground);
+    svg.createSvg('line', {
+      attr: {
+        x1: '0',
+        y1: String(groundY),
+        x2: '360',
+        y2: String(groundY),
+        stroke: 'var(--text-muted)',
+        'stroke-dasharray': '4 3',
+      },
+    });
 
     active.forEach((c, i) => {
       const x = 35 + ((i * 290) / Math.max(1, active.length - 1 || 1)) * (active.length === 1 ? 0 : 1);
       const y = Math.max(14, Math.min(160, groundY - c.elevationFt * scaleY));
 
-      const stalk = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      stalk.setAttribute('x1', String(x));
-      stalk.setAttribute('y1', String(groundY));
-      stalk.setAttribute('x2', String(x));
-      stalk.setAttribute('y2', String(y));
-      stalk.setAttribute('stroke', 'var(--interactive-accent)');
-      stalk.setAttribute('stroke-opacity', '0.5');
-      svg.appendChild(stalk);
+      svg.createSvg('line', {
+        attr: {
+          x1: String(x),
+          y1: String(groundY),
+          x2: String(x),
+          y2: String(y),
+          stroke: 'var(--interactive-accent)',
+          'stroke-opacity': '0.5',
+        },
+      });
 
-      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      dot.setAttribute('cx', String(x));
-      dot.setAttribute('cy', String(y));
-      dot.setAttribute('r', '7');
-      dot.setAttribute('fill', c.side === 'pc' ? 'var(--interactive-accent)' : '#ef4444');
-      svg.appendChild(dot);
+      svg.createSvg('circle', {
+        attr: {
+          cx: String(x),
+          cy: String(y),
+          r: '7',
+          fill: c.side === 'pc' ? 'var(--interactive-accent)' : '#ef4444',
+        },
+      });
 
-      const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      lbl.setAttribute('x', String(x));
-      lbl.setAttribute('y', String(Math.max(10, y - 10)));
-      lbl.setAttribute('text-anchor', 'middle');
-      lbl.setAttribute('font-size', '9');
-      lbl.setAttribute('fill', 'var(--text-normal)');
+      const lbl = svg.createSvg('text', {
+        attr: {
+          x: String(x),
+          y: String(Math.max(10, y - 10)),
+          'text-anchor': 'middle',
+          'font-size': '9',
+          fill: 'var(--text-normal)',
+        },
+      });
       lbl.textContent = `${c.name.slice(0, 8)} (${c.elevationFt}')`;
-      svg.appendChild(lbl);
     });
-    el.appendChild(svg);
 
     // Quick elevation controls
     for (const c of active) {
@@ -480,7 +488,7 @@ export class EncounterView extends ItemView {
       if (!this.distFromId) this.distFromId = active[0].id;
       if (!this.distToId) this.distToId = active[1].id;
       const dBox = el.createDiv({ cls: 'a5e-balance-box' });
-      dBox.createDiv({ text: '3D Distance Calculator', cls: 'a5e-label' });
+      dBox.createDiv({ text: '3D distance calculator', cls: 'a5e-label' });
       const row = dBox.createDiv({ cls: 'a5e-inline-controls' });
       const s1 = row.createEl('select', { cls: 'a5e-select a5e-select-xs' });
       const s2 = row.createEl('select', { cls: 'a5e-select a5e-select-xs' });
@@ -509,7 +517,7 @@ export class EncounterView extends ItemView {
   private renderAoe(el: HTMLElement): void {
     const form = el.createDiv({ cls: 'a5e-form-grid' });
     const shapeWrap = form.createDiv({ cls: 'a5e-field' });
-    shapeWrap.createDiv({ text: 'AoE Shape', cls: 'a5e-label' });
+    shapeWrap.createDiv({ text: 'AoE shape', cls: 'a5e-label' });
     const shapeSel = shapeWrap.createEl('select', { cls: 'a5e-select' });
     for (const s of ['cone', 'line', 'cube', 'cylinder', 'freeform'] as AoeShape[]) {
       const o = shapeSel.createEl('option', { value: s, text: s.charAt(0).toUpperCase() + s.slice(1) });
@@ -542,7 +550,7 @@ export class EncounterView extends ItemView {
 
     if (this.aoe.shape === 'freeform') {
       const polyWrap = el.createDiv({ cls: 'a5e-field' });
-      polyWrap.createDiv({ text: 'Freeform Polygon Vertices (x,y per line in ft)', cls: 'a5e-label' });
+      polyWrap.createDiv({ text: 'Freeform polygon vertices (x,y per line in ft)', cls: 'a5e-label' });
       const ta = polyWrap.createEl('textarea', { cls: 'a5e-textarea' });
       ta.value = this.aoe.polygon.map((p) => `${p.x},${p.y}`).join('\n');
       ta.onchange = () => {
@@ -567,13 +575,13 @@ export class EncounterView extends ItemView {
     });
 
     const btns = el.createDiv({ cls: 'a5e-inline-controls' });
-    const hl = btns.createEl('button', { text: 'Highlight Impacted on Atlas', cls: 'a5e-btn-sm mod-cta' });
+    const hl = btns.createEl('button', { text: 'Highlight impacted on Atlas', cls: 'a5e-btn-sm mod-cta' });
     hl.onclick = () => {
       const ids = impacted.map((c) => c.tokenId).filter((id): id is string => Boolean(id));
       this.atlas.highlightTokens(ids, '#ef4444');
       new Notice(`Highlighted ${ids.length} linked token(s) on Atlas map.`);
     };
-    const clr = btns.createEl('button', { text: 'Clear Highlights', cls: 'a5e-btn-sm' });
+    const clr = btns.createEl('button', { text: 'Clear highlights', cls: 'a5e-btn-sm' });
     clr.onclick = () => {
       this.atlas.clearHighlights();
       new Notice('Cleared AoE token highlights.');
