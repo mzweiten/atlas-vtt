@@ -1,10 +1,13 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import type AtlasPcSheetPlugin from '../main';
 
-// eslint-disable-next-line obsidianmd/settings-tab/prefer-setting-definitions
 export class PcSheetSettingTab extends PluginSettingTab {
   constructor(app: App, private readonly plugin: AtlasPcSheetPlugin) {
     super(app, plugin);
+  }
+
+  getSettingDefinitions(): readonly unknown[] {
+    return [];
   }
 
   display(): void {

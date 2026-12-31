@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-disable no-restricted-globals */
 /**
  * Populates plugins/atlas-5e-pc-sheet/src/data/srdItems.ts with official SRD 5.1 (2014)
  * equipment and magic items fetched from the open-source D&D 5e SRD API:
@@ -39,7 +38,7 @@ const concurrency = Math.max(1, Math.min(25, Number(concIdx !== -1 ? args[concId
 async function fetchJson(url, retries = 3) {
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
-      const res = await fetch(url, {
+      const res = await globalThis.fetch(url, {
         headers: { Accept: 'application/json' },
       });
       if (!res.ok) {

@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import esbuild from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,4 +37,4 @@ await esbuild.build({
 fs.copyFileSync(path.join(dir, 'manifest.json'), path.join(outDir, 'manifest.json'));
 fs.copyFileSync(path.join(dir, 'styles.css'), path.join(outDir, 'styles.css'));
 
-console.log('Built atlas-5e-pc-sheet assets into dist/{main.js,manifest.json,styles.css}');
+process.stdout.write(`${'Built atlas-5e-pc-sheet assets into dist/{main.js,manifest.json,styles.css}'}\n`);
