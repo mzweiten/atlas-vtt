@@ -137,7 +137,7 @@ export function buildItemMarkdown(item: ItemEntry, templateFromName?: string): s
 }
 
 function asCategory(val: unknown): ItemCategory {
-  const s = String(val ?? 'other').toLowerCase();
+  const s = (typeof val === 'string' ? val : 'other').toLowerCase();
   const valid: ItemCategory[] = [
     'weapon',
     'armor',
@@ -153,7 +153,7 @@ function asCategory(val: unknown): ItemCategory {
 }
 
 function asRarity(val: unknown): ItemRarity {
-  const s = String(val ?? 'common').toLowerCase();
+  const s = (typeof val === 'string' ? val : 'common').toLowerCase();
   const valid: ItemRarity[] = [
     'common',
     'uncommon',
@@ -167,7 +167,7 @@ function asRarity(val: unknown): ItemRarity {
 }
 
 function asAbility(val: unknown): AbilityKey | undefined {
-  const s = String(val ?? '').toLowerCase();
+  const s = (typeof val === 'string' ? val : '').toLowerCase();
   if (s === 'str' || s === 'dex' || s === 'con' || s === 'int' || s === 'wis' || s === 'cha') {
     return s;
   }
@@ -175,7 +175,7 @@ function asAbility(val: unknown): AbilityKey | undefined {
 }
 
 function asRestType(val: unknown): RestType {
-  const s = String(val ?? 'none').toLowerCase();
+  const s = (typeof val === 'string' ? val : 'none').toLowerCase();
   if (s === 'short' || s === 'long' || s === 'dawn' || s === 'none') return s;
   return 'none';
 }
